@@ -1,4 +1,5 @@
 import HomeHero from '../home/HomeHero';
+import HeroScene3D from '../home/HeroScene3D';
 import WorkMarquee from '../home/WorkMarquee';
 import Services from '../home/Services';
 import Stats from '../home/Stats';
@@ -8,6 +9,7 @@ import Contact from '../home/Contact';
 
 const Home = () => (
     <>
+        <HeroScene3D />
         <HomeHero />
         <WorkMarquee />
         <Services />

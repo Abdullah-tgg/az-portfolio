@@ -149,6 +149,42 @@
     }
 }
 
+/* ---------- 3D layer (src/three) ---------- */
+
+/* One fixed canvas behind the whole page; content scrolls over it. Pointer
+   events reach the scene through document.body, so the canvas itself never
+   blocks clicks or scrolling. */
+.stage-canvas {
+    position: fixed !important;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+#main,
+.site-footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* Once the scene is ready the 3D objects take over from the CSS collage.
+   The fade lives only on this rule: a transition on the cards themselves
+   would fight GSAP's per-frame entrance animation. */
+@media (min-width: 900px) {
+    .has-3d .hero-card,
+    .has-3d .hero-phone {
+        opacity: 0 !important;
+        pointer-events: none;
+        transition: opacity 0.8s var(--ease-out);
+    }
+}
+
+@media (max-width: 899px) {
+    .stage-canvas {
+        display: none;
+    }
+}
+
 /* ---------- Work marquee ---------- */
 
 .work-marquee {

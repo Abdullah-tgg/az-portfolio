@@ -20,6 +20,11 @@ scroll-driven animation, deployed as a static site to GitHub Pages.
 - **Motion layer** — Lenis smooth scrolling driven by GSAP's ticker, ScrollTrigger
   reveals, SplitText line reveals, a once-per-session preloader, page transitions,
   and a custom cursor, magnetic buttons and tilt cards on desktop.
+- **3D layer** (`src/three`) — one fixed React Three Fiber canvas behind the home
+  page. Real work floats in the hero as 3D cards plus a drag-to-spin phone, then
+  drifts into the background and flies away as you scroll. Loaded lazily, only
+  on screens ≥ 900px with WebGL 2 and enough cores/memory; everyone else gets
+  the CSS collage.
 - **Reduced motion respected** — no preloader, cursor or split text; content shows
   immediately for visitors who ask for less motion.
 - **Home** — hero with a floating collage of real work, a scroll-reactive "recent
@@ -37,6 +42,7 @@ scroll-driven animation, deployed as a static site to GitHub Pages.
 | Routing | [React Router 7](https://reactrouter.com/) |
 | Animation | [GSAP 3](https://gsap.com/) (ScrollTrigger, SplitText) + [Motion](https://motion.dev/) |
 | Smooth scroll | [Lenis](https://lenis.darkroom.engineering/) |
+| 3D | [three.js](https://threejs.org/) + [React Three Fiber](https://r3f.docs.pmnd.rs/) + [drei](https://drei.docs.pmnd.rs/) |
 | Images | [vite-imagetools](https://github.com/JonasKruckenberg/imagetools) |
 | Icons | [react-icons](https://react-icons.github.io/react-icons/) |
 | Email | [@emailjs/browser](https://www.emailjs.com/) |
@@ -54,6 +60,8 @@ az-portfolio/
     ├── main.jsx                # Fonts, styles, BrowserRouter
     ├── App.jsx                 # Shell (smooth scroll, cursor, preloader) + lazy routes
     ├── styles/                 # tokens, base, components, sections, pages
+    ├── three/                  # 3D layer: Stage (canvas), stations (where objects
+    │                           # sit per scroll stop), scrollLayout, capability
     ├── motion/                 # GSAP setup, SmoothScroll, Cursor, Preloader,
     │                           # RevealText, Counter, useMagnetic, useTilt
     ├── hooks/useReveal.js      # .reveal → .is-visible on scroll
@@ -64,7 +72,7 @@ az-portfolio/
     └── components/
         ├── layout/             # Header, Footer, Whatsapp
         ├── ui/                 # Button, SectionHeading, PageHero, Modal, Gallery
-        ├── home/               # HomeHero, WorkMarquee, Services, Stats, Studio,
+        ├── home/               # HomeHero, HeroScene3D, WorkMarquee, Services, Stats, Studio,
         │                       # Testimonials, Contact
         ├── design/             # DesignGallery (shared by Ebooks + KDP pages)
         └── pages/              # one component per route
