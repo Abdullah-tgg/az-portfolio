@@ -23,7 +23,7 @@ const Studio = () => (
         <div className="container studio__inner">
             <div className="studio__copy">
                 <SectionHeading
-                    index="03"
+                    index="04"
                     eyebrow="The studio"
                     title={<>Small on purpose, <span className="serif">hands-on</span> by design.</>}
                 />

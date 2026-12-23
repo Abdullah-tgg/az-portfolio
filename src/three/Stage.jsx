@@ -13,6 +13,7 @@ import { easing } from 'maath';
 import { MathUtils } from 'three';
 import { OBJECTS, CARD_ASPECT, PHONE } from './stations';
 import { createScrollLayout } from './scrollLayout';
+import Ring from './Ring';
 import { resolveImage, resolveScreen } from '../assets/imageMap.js';
 
 // ---------- Objects ----------
@@ -119,7 +120,15 @@ const Traveler = ({ object, layout, progressRef, ready, children }) => {
 
 // ---------- Scene ----------
 
-const Scene = ({ ready }) => {
+// Is the showcase ring's section on (or near) the screen?
+const ringStageNear = (margin) => {
+    const stage = document.querySelector('.ring__stage');
+    if (!stage) return false;
+    const rect = stage.getBoundingClientRect();
+    return rect.bottom > -margin && rect.top < window.innerHeight + margin;
+};
+
+const Scene = ({ ready, onRingReady }) => {
     const { setFrameloop } = useThree();
     // Created once: { layout, measure, progress }. measure() updates `layout` in
     // place; the per-frame progress value lives in a ref.
@@ -140,18 +149,24 @@ const Scene = ({ ready }) => {
         };
     }, [scroll]);
 
-    // Rendering stops once the objects have flown away; scrolling back restarts it.
+    // The ring (and its 30 textures) loads only as the visitor approaches it.
+    const [ringMounted, setRingMounted] = useState(false);
+
+    // Rendering stops while nothing 3D is on screen (hero objects gone, ring
+    // out of view); scrolling back to either restarts it.
     useEffect(() => {
         const onScroll = () => {
-            if (scroll.progress() < 1.98) setFrameloop('always');
+            if (scroll.progress() < 1.98 || ringStageNear(200)) setFrameloop('always');
+            if (ringStageNear(window.innerHeight * 1.5)) setRingMounted(true);
         };
+        onScroll();
         window.addEventListener('scroll', onScroll, { passive: true });
         return () => window.removeEventListener('scroll', onScroll);
     }, [scroll, setFrameloop]);
 
     useFrame(() => {
         progressRef.current = scroll.progress();
-        if (progressRef.current >= 1.999) setFrameloop('never');
+        if (progressRef.current >= 1.999 && !ringStageNear(200)) setFrameloop('never');
     }, -1); // before the travellers read it
 
     return (
@@ -163,6 +178,12 @@ const Scene = ({ ready }) => {
                         : <Card url={resolveImage(object.image, 'thumb')} />}
                 </Traveler>
             ))}
+            {ringMounted && (
+                // Its own boundary: the hero never waits for the ring's textures.
+                <Suspense fallback={null}>
+                    <Ring onReady={onRingReady} />
+                </Suspense>
+            )}
         </>
     );
 };
@@ -198,7 +219,7 @@ class SceneBoundary extends Component {
     render() { return this.state.failed ? null : this.props.children; }
 }
 
-const Stage = ({ onReady, onError }) => {
+const Stage = ({ onReady, onRingReady, onError }) => {
     const [ready, setReady] = useState(false);
     const [dpr, setDpr] = useState(1.75);
 
@@ -220,7 +241,7 @@ const Stage = ({ onReady, onError }) => {
                 <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(1.75)} flipflops={3} onFallback={() => setDpr(1)} />
                 <Suspense fallback={null}>
                     <Lighting />
-                    <Scene ready={ready} />
+                    <Scene ready={ready} onRingReady={onRingReady} />
                     <Ready onReady={handleReady} />
                 </Suspense>
             </Canvas>

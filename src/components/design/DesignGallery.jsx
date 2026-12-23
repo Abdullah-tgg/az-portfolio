@@ -1,9 +1,7 @@
 import { useCallback, useState } from 'react';
 import { FaArrowRight } from 'react-icons/fa6';
 import PageHero from '../ui/PageHero';
-import Modal from '../ui/Modal';
-import Gallery from '../ui/Gallery';
-import Button from '../ui/Button';
+import ProjectModal from './ProjectModal';
 import { resolveImage } from '../../assets/imageMap.js';
 import abeeraImg from '../../assets/images/team/abeera-zafar.png?w=160&format=webp';
 
@@ -43,26 +41,7 @@ const DesignGallery = ({ hero, items }) => {
                 </div>
             </section>
 
-            <Modal open={Boolean(active)} onClose={close} title={active?.title.trim()}>
-                {active && (
-                    <div className="project-detail">
-                        <Gallery images={active.images.map((image) => resolveImage(image))} alt={active.title.trim()} />
-                        <div className="project-detail__info">
-                            {active.language && <p className="eyebrow">{active.language}</p>}
-                            <p className="project-detail__text">{active.description}</p>
-                            <dl className="facts">
-                                {active.formats?.length > 0 && (
-                                    <div><dt>Formats</dt><dd>{active.formats.join(', ')}</dd></div>
-                                )}
-                                {active.deliverables && (
-                                    <div><dt>Deliverables</dt><dd>{active.deliverables}</dd></div>
-                                )}
-                            </dl>
-                            <Button to="/#contact" onClick={close}>Want one like this?</Button>
-                        </div>
-                    </div>
-                )}
-            </Modal>
+            <ProjectModal item={active} onClose={close} />
         </>
     );
 };

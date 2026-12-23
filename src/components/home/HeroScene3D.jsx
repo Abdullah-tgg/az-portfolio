@@ -28,12 +28,13 @@ const HeroScene3D = () => {
         return whenIdle(() => setLoad(true));
     }, [eligible]);
 
-    useEffect(() => () => document.documentElement.classList.remove('has-3d'), []);
+    useEffect(() => () => document.documentElement.classList.remove('has-3d', 'has-3d-ring'), []);
 
     const onReady = useCallback(() => document.documentElement.classList.add('has-3d'), []);
+    const onRingReady = useCallback(() => document.documentElement.classList.add('has-3d-ring'), []);
     const onError = useCallback((error) => {
         console.warn('3D scene disabled:', error?.message ?? error);
-        document.documentElement.classList.remove('has-3d');
+        document.documentElement.classList.remove('has-3d', 'has-3d-ring');
         setFailed(true);
     }, []);
 
@@ -44,7 +45,7 @@ const HeroScene3D = () => {
     // `position: fixed` into "fixed to the page", making it page-tall.
     return createPortal(
         <Suspense fallback={null}>
-            <Stage onReady={onReady} onError={onError} />
+            <Stage onReady={onReady} onRingReady={onRingReady} onError={onError} />
         </Suspense>,
         document.body
     );

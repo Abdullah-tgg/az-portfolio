@@ -25,6 +25,9 @@ scroll-driven animation, deployed as a static site to GitHub Pages.
   drifts into the background and flies away as you scroll. Loaded lazily, only
   on screens ≥ 900px with WebGL 2 and enough cores/memory; everyone else gets
   the CSS collage.
+- **Design showcase ring** — all ebook + KDP projects on a 3D ring in the same
+  canvas: scroll turns it, drag spins it, arrows step it, clicking a cover opens
+  its gallery. Without 3D it's a swipeable row of the same covers.
 - **Reduced motion respected** — no preloader, cursor or split text; content shows
   immediately for visitors who ask for less motion.
 - **Home** — hero with a floating collage of real work, a scroll-reactive "recent
@@ -61,7 +64,8 @@ az-portfolio/
     ├── App.jsx                 # Shell (smooth scroll, cursor, preloader) + lazy routes
     ├── styles/                 # tokens, base, components, sections, pages
     ├── three/                  # 3D layer: Stage (canvas), stations (where objects
-    │                           # sit per scroll stop), scrollLayout, capability
+    │                           # sit per scroll stop), Ring (showcase), ringInput,
+    │                           # scrollLayout, capability
     ├── motion/                 # GSAP setup, SmoothScroll, Cursor, Preloader,
     │                           # RevealText, Counter, useMagnetic, useTilt
     ├── hooks/useReveal.js      # .reveal → .is-visible on scroll
@@ -72,9 +76,10 @@ az-portfolio/
     └── components/
         ├── layout/             # Header, Footer, Whatsapp
         ├── ui/                 # Button, SectionHeading, PageHero, Modal, Gallery
-        ├── home/               # HomeHero, HeroScene3D, WorkMarquee, Services, Stats, Studio,
+        ├── home/               # HomeHero, HeroScene3D, WorkMarquee, Services, Stats,
+        │                       # RingShowcase, Studio,
         │                       # Testimonials, Contact
-        ├── design/             # DesignGallery (shared by Ebooks + KDP pages)
+        ├── design/             # DesignGallery (Ebooks + KDP pages), ProjectModal
         └── pages/              # one component per route
 ```
 
@@ -95,7 +100,7 @@ The original PNG/JPGs stay in the repo; only the converted WebP files ship.
 
 | Path | Component | Description |
 | --- | --- | --- |
-| `/` | `Home` | Hero, recent work, services, stats, studio, testimonials, contact |
+| `/` | `Home` | Hero, recent work, services, stats, design showcase, studio, testimonials, contact |
 | `/DetailedAbout` | `DetailedAbout` | Studio page with team bios |
 | `/blogs` | `Blogs` | Latest posts from Abeera's Medium |
 | `/ebooks-designing` | `EbooksDesigning` | Ebook design showcase (Abeera) |

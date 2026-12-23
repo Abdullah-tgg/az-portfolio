@@ -365,6 +365,151 @@
     }
 }
 
+/* ---------- Showcase ring ---------- */
+
+.ring {
+    overflow: hidden;
+}
+
+.ring .section-heading {
+    margin-bottom: 1rem;
+}
+
+/* The 3D ring is drawn over this box; without 3D it holds the swipeable row. */
+.ring__stage {
+    position: relative;
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.ring__fallback {
+    display: flex;
+    gap: 1rem;
+    height: 100%;
+    padding: 2rem max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    align-items: center;
+}
+
+.ring__fallback::-webkit-scrollbar {
+    display: none;
+}
+
+.ring__fallback li {
+    flex: 0 0 clamp(240px, 70vw, 340px);
+    scroll-snap-align: center;
+}
+
+.ring__card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--bg-raised);
+    text-align: left;
+    overflow: hidden;
+}
+
+.ring__card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.ring__card-title {
+    padding: 1rem 1.2rem 0.2rem;
+    font-weight: 600;
+}
+
+.ring__card-kind {
+    padding: 0 1.2rem 1.1rem;
+    color: var(--text-muted);
+    font-size: var(--step--1);
+}
+
+.ring__controls {
+    display: none; /* only meaningful with the 3D ring */
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.ring__caption {
+    display: grid;
+    gap: 0.2rem;
+    min-width: 0;
+}
+
+.ring__count {
+    color: var(--accent);
+    font-size: var(--step--1);
+    font-variant-numeric: tabular-nums;
+}
+
+.ring__title {
+    font-size: var(--step-2);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ring__kind {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+}
+
+.ring__buttons {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex: none;
+}
+
+.ring__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    margin-top: 2rem;
+}
+
+.ring__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-bottom: 0.2rem;
+    border-bottom: 1px solid var(--line-strong);
+    color: var(--text-muted);
+    transition: color 0.3s, border-color 0.3s;
+}
+
+.ring__links a:hover {
+    color: var(--text);
+    border-color: var(--text);
+}
+
+@media (min-width: 900px) {
+    .has-3d-ring .ring__fallback {
+        visibility: hidden;
+    }
+
+    /* Room for the 3D ring; the fallback row sizes itself. */
+    .has-3d-ring .ring__stage {
+        height: clamp(420px, 62vh, 680px);
+        cursor: grab;
+    }
+
+    .has-3d-ring .ring__controls {
+        display: flex;
+    }
+}
+
 /* ---------- Studio ---------- */
 
 .studio__inner {
