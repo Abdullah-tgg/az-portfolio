@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import emailjs from '@emailjs/browser';
 import { AnimatePresence, motion } from 'motion/react';
 import { FaWhatsapp, FaCheck } from 'react-icons/fa6';
 import SectionHeading from '../ui/SectionHeading';
@@ -10,6 +9,28 @@ const EMAILJS = {
     templateId: 'template_9301kdv',
     publicKey: 'UbImSamVMKxAGqaY6',
 };
+
+// A paper plane that launches from the send button and flies off the page.
+const PaperPlane = () => (
+    <motion.svg
+        className="paper-plane"
+        viewBox="0 0 48 48"
+        aria-hidden="true"
+        initial={{ x: 0, y: 0, rotate: 0, opacity: 1, scale: 0.6 }}
+        animate={{
+            x: [0, 60, 260, 640],
+            y: [0, -30, -160, -520],
+            rotate: [0, -10, -22, -35],
+            scale: [0.6, 1, 1, 0.7],
+            opacity: [1, 1, 1, 0],
+        }}
+        transition={{ duration: 1.8, ease: [0.45, 0, 0.2, 1], times: [0, 0.2, 0.55, 1] }}
+    >
+        <path d="M4 22 44 4 34 44 24 30z" fill="var(--accent)" />
+        <path d="M24 30 44 4 18 26z" fill="var(--accent-strong)" />
+        <path d="M18 26v14l6-10" fill="#0a6fb0" />
+    </motion.svg>
+);
 
 const SERVICES = ['Ebook or lead magnet', 'KDP book', 'Mobile app', 'Something else'];
 const EMPTY = { name: '', email: '', service: SERVICES[0], message: '' };
@@ -24,6 +45,8 @@ const Contact = () => {
         event.preventDefault();
         setStatus('sending');
         try {
+            // Loaded on first send: most visitors never submit the form.
+            const { default: emailjs } = await import('@emailjs/browser');
             // The EmailJS template only knows these fields, so the chosen
             // service travels at the top of the message.
             await emailjs.send(EMAILJS.serviceId, EMAILJS.templateId, {
@@ -81,6 +104,7 @@ const Contact = () => {
                     </div>
 
                     <div className="contact__submit">
+                        {status === 'sent' && <PaperPlane />}
                         <Button type="submit" disabled={status === 'sending'} magnetic={status !== 'sending'}>
                             {status === 'sending' ? 'Sending…' : 'Send message'}
                         </Button>

@@ -6,6 +6,7 @@ import Stats from '../home/Stats';
 import RingShowcase from '../home/RingShowcase';
 import AppsShowcase from '../home/AppsShowcase';
 import Studio from '../home/Studio';
+import KineticBand from '../home/KineticBand';
 import Testimonials from '../home/Testimonials';
 import Contact from '../home/Contact';
 
@@ -19,6 +20,7 @@ const Home = () => (
         <RingShowcase />
         <AppsShowcase />
         <Studio />
+        <KineticBand />
         <Testimonials />
         <Contact />
     </>

@@ -32,6 +32,10 @@ scroll-driven animation, deployed as a static site to GitHub Pages.
   you scroll: a 3D phone spins between apps and swaps its screen while its back
   (with the Nexmax mark) faces you; case-study text, app index and progress bar
   alongside. Without 3D, a CSS phone cross-fades between the screens.
+- **Finishing touches** — a kinetic type band that speeds up and leans with
+  scroll velocity, mouse drag-to-scroll testimonials with a progress bar, and a
+  paper plane that launches when the contact form sends (EmailJS is loaded only
+  on submit).
 - **Reduced motion respected** — no preloader, cursor or split text; content shows
   immediately for visitors who ask for less motion.
 - **Home** — hero with a floating collage of real work, a scroll-reactive "recent
@@ -81,7 +85,7 @@ az-portfolio/
         ├── layout/             # Header, Footer, Whatsapp
         ├── ui/                 # Button, SectionHeading, PageHero, Modal, Gallery
         ├── home/               # HomeHero, HeroScene3D, WorkMarquee, Services, Stats,
-        │                       # RingShowcase, AppsShowcase, Studio,
+        │                       # RingShowcase, AppsShowcase, Studio, KineticBand,
         │                       # Testimonials, Contact
         ├── design/             # DesignGallery (Ebooks + KDP pages), ProjectModal
         └── pages/              # one component per route

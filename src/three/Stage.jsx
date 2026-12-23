@@ -171,9 +171,19 @@ const Scene = ({ ready, onRingReady, onAppsReady }) => {
         return () => window.removeEventListener('scroll', onScroll);
     }, [scroll, setFrameloop]);
 
-    useFrame(() => {
+    // Only pause once nothing has needed drawing for a while: the travellers
+    // shrink away over ~1s, and pausing earlier (e.g. after a jump straight
+    // past the stats band) would freeze their last frame on screen.
+    const idleSince = useRef(null);
+    useFrame((state) => {
         progressRef.current = scroll.progress();
-        if (progressRef.current >= 1.999 && !anySectionNear(200)) setFrameloop('never');
+        const idle = progressRef.current >= 1.999 && !anySectionNear(200);
+        if (!idle) {
+            idleSince.current = null;
+            return;
+        }
+        idleSince.current ??= state.clock.elapsedTime;
+        if (state.clock.elapsedTime - idleSince.current > 2) setFrameloop('never');
     }, -1); // before the travellers read it
 
     return (

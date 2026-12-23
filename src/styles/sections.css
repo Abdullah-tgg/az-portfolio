@@ -870,6 +870,82 @@
     }
 }
 
+/* ---------- Kinetic type band ---------- */
+
+.kinetic {
+    padding-block: clamp(2.5rem, 2rem + 3vw, 5rem);
+    overflow: hidden;
+    border-block: 1px solid var(--line);
+}
+
+.kinetic__row {
+    overflow: hidden;
+    padding-block: 0.15em;
+}
+
+.kinetic__track {
+    display: flex;
+    width: max-content;
+    font-size: clamp(2.6rem, 1.5rem + 5vw, 6.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+}
+
+.kinetic__track span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    padding-right: 0.45em;
+}
+
+.kinetic__track i {
+    color: var(--accent);
+    font-style: normal;
+    font-size: 0.5em;
+}
+
+/* Second row in a muted fill (an outline would show the variable font's
+   overlapping glyph contours). */
+.kinetic__row--outline .kinetic__track {
+    color: var(--surface-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kinetic__row {
+        overflow-x: auto;
+    }
+}
+
+/* Testimonials: mouse drag + progress */
+.testimonials__track {
+    cursor: grab;
+}
+
+.testimonials__track.is-dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    user-select: none;
+}
+
+.testimonials__progress {
+    position: relative;
+    height: 2px;
+    margin-top: 1.5rem;
+    background: var(--line);
+    overflow: hidden;
+}
+
+.testimonials__progress span {
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transform-origin: left;
+    transform: scaleX(calc(0.08 + var(--progress, 0) * 0.92));
+    transition: transform 0.2s linear;
+}
+
 /* ---------- Contact ---------- */
 
 .contact {
@@ -913,11 +989,22 @@
 }
 
 .contact__submit {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 1rem 1.5rem;
     margin-top: 1.5rem;
+}
+
+.paper-plane {
+    position: absolute;
+    left: 1rem;
+    top: -0.5rem;
+    width: 44px;
+    height: 44px;
+    pointer-events: none;
+    filter: drop-shadow(0 10px 20px rgba(0, 160, 248, 0.4));
 }
 
 @media (max-width: 900px) {
