@@ -1,25 +1,21 @@
-import Hero from '../Hero.jsx';
-import Portfolio from '../Portfolio';
-import About from '../About';
-import Contact from '../Contact';
-import Testimonials from '../Testimonials';
-import RecentsCarousel from '../RecentsCarousel';
+import HomeHero from '../home/HomeHero';
+import WorkMarquee from '../home/WorkMarquee';
+import Services from '../home/Services';
+import Stats from '../home/Stats';
+import Studio from '../home/Studio';
+import Testimonials from '../home/Testimonials';
+import Contact from '../home/Contact';
 
-const Home = () => {
-    const heroContent = {
-        title: 'Nexmax',
-        subtitle: `A small studio shipping polished design and software — lead-magnet ebooks, KDP book covers and production mobile apps.`,
-    }
-    return (
-        <>
-            <Hero content={heroContent} />
-            <RecentsCarousel />
-            <Portfolio />
-            <About />
-            <Testimonials />
-            <Contact />
-        </>
-    )
-}
+const Home = () => (
+    <>
+        <HomeHero />
+        <WorkMarquee />
+        <Services />
+        <Stats />
+        <Studio />
+        <Testimonials />
+        <Contact />
+    </>
+);
 
-export default Home
+export default Home;

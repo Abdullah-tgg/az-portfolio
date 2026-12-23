@@ -1,23 +1,30 @@
 import { useState, useEffect } from 'react';
+import { FaArrowRight } from 'react-icons/fa6';
+import PageHero from '../ui/PageHero';
 
+const FEED = 'https://api.rss2json.com/v1/api.json?rss_url=https://medium.com/feed/@abeerazafar786';
+const MEDIUM_PROFILE = 'https://medium.com/@abeerazafar786';
 
-import Hero from '../Hero.jsx';
+// Medium posts carry their cover in the description HTML; some have none.
+const coverOf = (article) =>
+    article.thumbnail || String(article.description ?? '').match(/<img[^>]+src="([^">]+)"/)?.[1];
+
+const dateOf = (article) => {
+    const date = new Date(String(article.pubDate ?? '').replace(' ', 'T'));
+    return Number.isNaN(date.getTime())
+        ? ''
+        : date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+};
 
 const Blogs = () => {
-    const heroContent = {
-        title: 'Blogs',
-        subtitle: 'Explore the Latest Insights and Stories',
-    }
-
-    const mediumArticle = "https://api.rss2json.com/v1/api.json?rss_url=https://medium.com/feed/@abeerazafar786";
     const [articles, setArticles] = useState([]);
-    const [status, setStatus] = useState('loading'); // 'loading' | 'ready' | 'error'
+    const [status, setStatus] = useState('loading'); // loading | ready | error
 
     useEffect(() => {
         const controller = new AbortController();
-        const getArticles = async () => {
+        (async () => {
             try {
-                const response = await fetch(mediumArticle, { signal: controller.signal });
+                const response = await fetch(FEED, { signal: controller.signal });
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
                 const data = await response.json();
                 setArticles(Array.isArray(data.items) ? data.items : []);
@@ -25,58 +32,54 @@ const Blogs = () => {
             } catch (error) {
                 if (error.name !== 'AbortError') setStatus('error');
             }
-        };
-        getArticles();
+        })();
         return () => controller.abort();
     }, []);
 
-    // Medium posts carry their cover in the description HTML; some have none.
-    const coverOf = (article) =>
-        article.thumbnail || String(article.description ?? '').match(/<img[^>]+src="([^">]+)"/)?.[1];
-
     return (
         <>
-            <Hero content={heroContent} />
-            <section id='blogs' className='my-5'>
+            <PageHero eyebrow="Blog" title="Notes & insights" subtitle="Writing on design, lead magnets and publishing, from our Medium." />
+
+            <section className="section section--tight">
                 <div className="container">
                     {status === 'loading' && (
-                        <p className="text-center text-muted my-5" role="status">Loading articles…</p>
+                        <ul className="blog-grid" aria-busy="true" aria-label="Loading articles">
+                            {Array.from({ length: 6 }, (_, i) => <li key={i} className="blog-card blog-card--skeleton" />)}
+                        </ul>
                     )}
                     {status === 'error' && (
-                        <p className="text-center my-5" role="alert">
-                            Couldn't load the articles right now.{' '}
-                            <a href="https://medium.com/@abeerazafar786" target="_blank" rel="noopener noreferrer">Read them on Medium</a>.
+                        <p className="notice" role="alert">
+                            Couldn&apos;t load the articles right now.{' '}
+                            <a href={MEDIUM_PROFILE} target="_blank" rel="noopener noreferrer">Read them on Medium</a>.
                         </p>
                     )}
-                    {status === 'ready' && articles.length === 0 && (
-                        <p className="text-center text-muted my-5">No articles yet.</p>
-                    )}
-                    <div className="row">
-                        {
-                            articles.map((article, index) => {
-                                return (
-                                    <div className="col-lg-3 col-md-4 col-sm-6 mb-4" key={article.guid ?? index}>
-                                        <a href={article.link} target='_blank' rel='noopener noreferrer' className='text-decoration-none'>
-                                            <div className="card h-100">
-                                                {coverOf(article) && <img src={coverOf(article)} className="card-img-top" alt={article.title} loading="lazy" style={{
-                                                    height: '170px',
-                                                    objectFit: 'cover'
+                    {status === 'ready' && articles.length === 0 && <p className="notice">No articles yet.</p>}
 
-                                                }} />}
-                                                <div className="card-body">
-                                                    <h5 className="card-title text-truncate">{article.title}</h5>
-                                                </div>
-                                            </div>
+                    {status === 'ready' && articles.length > 0 && (
+                        <ul className="blog-grid reveal reveal-stagger">
+                            {articles.map((article, index) => {
+                                const cover = coverOf(article);
+                                return (
+                                    <li key={article.guid ?? index}>
+                                        <a href={article.link} target="_blank" rel="noopener noreferrer" className="blog-card" data-cursor="Read">
+                                            <span className="blog-card__media">
+                                                {cover && <img src={cover} alt="" loading="lazy" />}
+                                            </span>
+                                            <span className="blog-card__body">
+                                                <span className="blog-card__date">{dateOf(article)}</span>
+                                                <span className="blog-card__title">{article.title}</span>
+                                                <span className="blog-card__more">Read on Medium <FaArrowRight aria-hidden="true" /></span>
+                                            </span>
                                         </a>
-                                    </div>
-                                )
-                            })
-                        }
-                    </div>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    )}
                 </div>
             </section>
         </>
-    )
-}
+    );
+};
 
 export default Blogs;

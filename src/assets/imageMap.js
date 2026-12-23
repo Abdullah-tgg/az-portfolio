@@ -1,5 +1,8 @@
 // Vite-processed image map.
 //
+// Only the folders the JSON data and the recents strip draw from are globbed;
+// team, service, brand and background images are imported directly.
+//
 // Image paths stored as plain strings in the JSON data files (ebooks.json,
 // kdp-books.json, mobile-apps.json) are not seen by Vite's bundler, so every
 // image under `src/assets/images/**` is imported here via `import.meta.glob`
@@ -12,16 +15,24 @@
 // The originals stay in the repo as the source of truth.
 
 // Glob options must be literals: Vite reads them statically.
-const fullModules = import.meta.glob('./images/**/*.{png,jpg,jpeg}', {
+const fullModules = import.meta.glob('./images/{design,recents,apps}/**/*.{png,jpg,jpeg}', {
   eager: true,
   import: 'default',
   query: '?w=1600&h=1600&fit=inside&withoutEnlargement&format=webp&quality=80',
 });
 
-const thumbModules = import.meta.glob('./images/**/*.{png,jpg,jpeg}', {
+const thumbModules = import.meta.glob('./images/{design,recents,apps}/**/*.{png,jpg,jpeg}', {
   eager: true,
   import: 'default',
   query: '?w=800&h=800&fit=inside&withoutEnlargement&format=webp&quality=78',
+});
+
+// App screenshots cropped to just the screen (see `?screen` in vite.config.js).
+// The *Thumbnail.png banners aren't phone mockups, so they're left out.
+const screenModules = import.meta.glob(['./images/apps/*/*.png', '!**/*Thumbnail.png'], {
+  eager: true,
+  import: 'default',
+  query: '?screen=iphone&w=720&format=webp&quality=82',
 });
 
 const byFilename = (modules) =>
@@ -31,6 +42,7 @@ const byFilename = (modules) =>
 
 const fullMap = byFilename(fullModules);
 const thumbMap = byFilename(thumbModules);
+const screenMap = byFilename(screenModules);
 
 /**
  * Returns the optimized URL for an image path from the JSON data.
@@ -42,6 +54,17 @@ export function resolveImage(path, size = 'full') {
   const filename = String(path).split('/').pop();
   const map = size === 'thumb' ? thumbMap : fullMap;
   return map[filename] ?? fullMap[filename] ?? path;
+}
+
+/**
+ * The screen area of an app mockup, for drawing inside a `.phone-frame`.
+ * Falls back to the full image for anything that isn't a mockup.
+ * @param {string} path
+ */
+export function resolveScreen(path) {
+  if (!path) return path;
+  const filename = String(path).split('/').pop();
+  return screenMap[filename] ?? resolveImage(path, 'thumb');
 }
 
 /**

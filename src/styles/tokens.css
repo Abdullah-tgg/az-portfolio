@@ -1,0 +1,48 @@
+/* Design tokens. Every colour, font, size and easing the site uses lives here. */
+
+:root {
+    /* Colour: near-black base, one bold accent taken from the Nexmax logo. */
+    --bg: #0e0e10;
+    --bg-raised: #141418;
+    --surface: #1b1b21;
+    --surface-hover: #23232b;
+    --line: rgba(255, 255, 255, 0.09);
+    --line-strong: rgba(255, 255, 255, 0.18);
+    --text: #f3f3f1;
+    --text-muted: #a3a3ad;   /* 7.6:1 on --bg */
+    --text-faint: #75757f;   /* decorative only, 4.1:1 on --bg */
+    --accent: #00a0f8;       /* logo blue, 6.6:1 on --bg */
+    --accent-strong: #33b5ff;
+    --accent-ink: #001a29;   /* text on accent fills */
+    --accent-glow: rgba(0, 160, 248, 0.35);
+    --success: #3ddc97;
+    --danger: #ff6b6b;
+
+    /* Type */
+    --font-sans: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+
+    --step--1: clamp(0.84rem, 0.82rem + 0.1vw, 0.9rem);
+    --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+    --step-1: clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);
+    --step-2: clamp(1.5rem, 1.3rem + 0.9vw, 2.1rem);
+    --step-3: clamp(2rem, 1.6rem + 1.9vw, 3.3rem);
+    --step-4: clamp(2.6rem, 1.9rem + 3.4vw, 5.2rem);
+    --step-5: clamp(3.2rem, 2rem + 6vw, 8.4rem);
+
+    /* Space and shape */
+    --gutter: clamp(1.25rem, 0.8rem + 2.2vw, 3rem);
+    --section: clamp(5rem, 3.5rem + 7vw, 10rem);
+    --container: 1320px;
+    --radius-sm: 10px;
+    --radius: 18px;
+    --radius-lg: 28px;
+    --header-h: 76px;
+
+    /* Motion */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --dur: 0.6s;
+
+    color-scheme: dark;
+}

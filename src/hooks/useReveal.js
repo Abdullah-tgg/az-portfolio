@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 // Watches every element with `.reveal` (and not yet `.is-visible`) and adds
 // `.is-visible` the first time it scrolls into view. Pair with the CSS in
-// App.css that animates `.reveal` -> `.reveal.is-visible`.
+// src/styles/base.css that animates `.reveal` -> `.reveal.is-visible`.
 //
 // Mount once at the App root. A MutationObserver also picks up `.reveal`
 // nodes rendered later (lazy-loaded routes, data fetched after mount), which

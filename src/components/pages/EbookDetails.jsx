@@ -1,40 +1,51 @@
-import { useParams } from "react-router-dom"
-import projects from '../../assets/data/ebooks.json'
-import { resolveImage } from '../../assets/imageMap.js'
+import { useParams, Link } from 'react-router-dom';
+import { FaArrowLeft } from 'react-icons/fa6';
+import Gallery from '../ui/Gallery';
+import Button from '../ui/Button';
+import RevealText from '../../motion/RevealText';
+import ebooks from '../../assets/data/ebooks.json';
+import { resolveImage } from '../../assets/imageMap.js';
 
+// Stand-alone page for one ebook (/ebook-details/:id), for sharing direct links.
 const EbookDetails = () => {
-
     const { id } = useParams();
-    const project = projects.find(project => project.id === id);
-    if (!project) { return <h1>Project not found</h1> }
+    const ebook = ebooks.find((item) => item.id === id);
+
+    if (!ebook) {
+        return (
+            <section className="not-found">
+                <div className="container">
+                    <h1 className="not-found__title">Project not found</h1>
+                    <Button to="/ebooks-designing" variant="ghost">See all ebooks</Button>
+                </div>
+            </section>
+        );
+    }
 
     return (
-        <>
-            <div className="container py-5 my-5">
-                <section className="py-5 my-5">
-                    <div className="text-center mb-5">
-                        <img className="img-fluid w-50" src={resolveImage(project.images?.[0])} alt={project.title} style={{
-                            height: '350px',
-                            objectFit: 'cover',
-                            objectPosition: 'center',
-                        }}
-                            loading="lazy" />
+        <article className="app-detail">
+            <div className="container">
+                <Link to="/ebooks-designing" className="back-link">
+                    <FaArrowLeft aria-hidden="true" /> All ebooks
+                </Link>
+                <div className="app-detail__grid app-detail__grid--wide">
+                    <div className="reveal">
+                        <Gallery images={ebook.images.map((image) => resolveImage(image))} alt={ebook.title.trim()} />
                     </div>
-                    <h1 className="mb-0 text-primary">{project.title}</h1>
-                    <p className="text-secondary">{project.language}</p>
-                    <p className="mb-4">{project.description}</p>
-                    <p className="mb-0"><strong className="text-secondary">Formats:</strong> {project.formats.join(', ')}</p>
-                    <p className="mb-0"><strong className="text-secondary">Deliverables:</strong> {project.deliverables}</p>
-                    {
-                        project.images?.length > 1 &&
-                        project.images.slice(1).map((image, index) => (
-                            <img className="img-fluid mt-4" key={image} src={resolveImage(image)} alt={`${project.title} image ${index + 2}`} loading="lazy" />
-                        ))}
-
-                </section>
+                    <div className="app-detail__info">
+                        {ebook.language && <p className="eyebrow">{ebook.language}</p>}
+                        <RevealText as="h1" className="app-detail__title" immediate>{ebook.title.trim()}</RevealText>
+                        <p className="app-detail__text reveal">{ebook.description}</p>
+                        <dl className="facts reveal">
+                            {ebook.formats?.length > 0 && <div><dt>Formats</dt><dd>{ebook.formats.join(', ')}</dd></div>}
+                            {ebook.deliverables && <div><dt>Deliverables</dt><dd>{ebook.deliverables}</dd></div>}
+                        </dl>
+                        <div className="reveal"><Button to="/#contact">Want one like this?</Button></div>
+                    </div>
+                </div>
             </div>
-        </>
-    )
-}
+        </article>
+    );
+};
 
-export default EbookDetails
+export default EbookDetails;
