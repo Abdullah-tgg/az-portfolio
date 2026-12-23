@@ -1,3 +1,5 @@
+import { MotionConfig } from 'motion/react';
+import useDocumentMeta from '../../hooks/useDocumentMeta';
 import { useParams, Link } from 'react-router-dom';
 import { FaArrowLeft } from 'react-icons/fa6';
 import Gallery from '../ui/Gallery';
@@ -10,6 +12,7 @@ import { resolveImage } from '../../assets/imageMap.js';
 const EbookDetails = () => {
     const { id } = useParams();
     const ebook = ebooks.find((item) => item.id === id);
+    useDocumentMeta(ebook ? ebook.title.trim() : 'Project not found', ebook?.description);
 
     if (!ebook) {
         return (
@@ -23,6 +26,7 @@ const EbookDetails = () => {
     }
 
     return (
+        <MotionConfig reducedMotion="user">
         <article className="app-detail">
             <div className="container">
                 <Link to="/ebooks-designing" className="back-link">
@@ -45,6 +49,7 @@ const EbookDetails = () => {
                 </div>
             </div>
         </article>
+        </MotionConfig>
     );
 };
 

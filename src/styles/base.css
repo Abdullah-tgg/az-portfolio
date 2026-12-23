@@ -180,6 +180,17 @@ html.lenis body {
 .reveal-stagger.is-visible > *:nth-child(5) { transition-delay: 0.32s; }
 .reveal-stagger.is-visible > *:nth-child(n + 6) { transition-delay: 0.4s; }
 
+/* Page enter (App.jsx keys <main> on the path). `backwards` only applies the
+   first frame before it starts, so no transform lingers on <main> afterwards
+   (a transformed ancestor would break position: fixed/sticky inside it). */
+.page-enter {
+    animation: page-in 0.7s var(--ease-out) backwards;
+}
+
+@keyframes page-in {
+    from { opacity: 0; transform: translateY(40px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

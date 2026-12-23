@@ -41,7 +41,7 @@ const ServiceCard = ({ service }) => {
     return (
         <Link to={service.to} className="service-card" ref={ref} data-cursor="View">
             <div className="service-card__media">
-                <img src={service.image} alt="" loading="lazy" />
+                <img src={service.image} alt="" loading="lazy" width="900" height="619" />
             </div>
             <div className="service-card__body">
                 <span className="service-card__number">{service.number}</span>

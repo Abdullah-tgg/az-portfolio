@@ -909,7 +909,7 @@
 /* Second row in a muted fill (an outline would show the variable font's
    overlapping glyph contours). */
 .kinetic__row--outline .kinetic__track {
-    color: var(--surface-hover);
+    color: var(--text-faint);
 }
 
 @media (prefers-reduced-motion: reduce) {

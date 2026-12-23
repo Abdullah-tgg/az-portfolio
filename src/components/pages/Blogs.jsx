@@ -1,3 +1,4 @@
+import useDocumentMeta from '../../hooks/useDocumentMeta';
 import { useState, useEffect } from 'react';
 import { FaArrowRight } from 'react-icons/fa6';
 import PageHero from '../ui/PageHero';
@@ -17,6 +18,7 @@ const dateOf = (article) => {
 };
 
 const Blogs = () => {
+    useDocumentMeta('Blog', 'Notes on design, lead magnets and publishing from the Nexmax studio.');
     const [articles, setArticles] = useState([]);
     const [status, setStatus] = useState('loading'); // loading | ready | error
 

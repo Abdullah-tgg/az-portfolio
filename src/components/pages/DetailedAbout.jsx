@@ -1,3 +1,4 @@
+import useDocumentMeta from '../../hooks/useDocumentMeta';
 import { FaCheck } from 'react-icons/fa6';
 import PageHero from '../ui/PageHero';
 import Button from '../ui/Button';
@@ -21,7 +22,9 @@ const PEOPLE = [
     },
 ];
 
-const DetailedAbout = () => (
+const DetailedAbout = () => {
+    useDocumentMeta('About', 'Nexmax is a two-person design and mobile development studio in Islamabad, Pakistan.');
+    return (
     <>
         <PageHero
             eyebrow="About"
@@ -74,5 +77,6 @@ const DetailedAbout = () => (
         </section>
     </>
 );
+};
 
 export default DetailedAbout;

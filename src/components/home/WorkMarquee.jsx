@@ -5,7 +5,7 @@ import { imagesInFolder } from '../../assets/imageMap.js';
 import SectionHeading from '../ui/SectionHeading';
 
 // Every image dropped into `assets/images/recents` shows up here automatically.
-const recents = imagesInFolder('recents', 'thumb');
+const recents = imagesInFolder('recents', 'small');
 const half = Math.ceil(recents.length / 2);
 const ROWS = [recents.slice(0, half), recents.slice(half)];
 
@@ -45,7 +45,7 @@ const WorkMarquee = () => {
                         <div className="marquee__track">
                             {[...row, ...row].map((image, i) => (
                                 <figure className="marquee__item" key={`${image.path}-${i}`} aria-hidden={i >= row.length}>
-                                    <img src={image.url} alt={i < row.length ? 'Recent Nexmax design project' : ''} loading="lazy" />
+                                    <img src={image.url} alt={i < row.length ? 'Recent Nexmax design project' : ''} loading="lazy" width="480" height="640" />
                                 </figure>
                             ))}
                         </div>

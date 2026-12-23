@@ -35,6 +35,13 @@ const screenModules = import.meta.glob(['./images/apps/*/*.png', '!**/*Thumbnail
   query: '?screen=iphone&w=720&format=webp&quality=82',
 });
 
+// The recent-work marquee shows ~260px tiles: a lighter 480px version.
+const recentsSmallModules = import.meta.glob('./images/recents/*.{png,jpg,jpeg}', {
+  eager: true,
+  import: 'default',
+  query: '?w=480&h=640&fit=inside&withoutEnlargement&format=webp&quality=76',
+});
+
 const byFilename = (modules) =>
   Object.fromEntries(
     Object.entries(modules).map(([path, url]) => [path.split('/').pop(), url])
@@ -71,10 +78,12 @@ export function resolveScreen(path) {
  * The images in one folder under `src/assets/images` (e.g. 'recents'),
  * sorted by filename with numeric ordering.
  * @param {string} folder
- * @param {'full'|'thumb'} [size='thumb']
+ * @param {'full'|'thumb'|'small'} [size='thumb']  'small' exists for recents only
  */
 export function imagesInFolder(folder, size = 'thumb') {
-  const modules = size === 'thumb' ? thumbModules : fullModules;
+  const modules = size === 'small' && folder === 'recents'
+    ? recentsSmallModules
+    : size === 'full' ? fullModules : thumbModules;
   return Object.entries(modules)
     .filter(([path]) => path.startsWith(`./images/${folder}/`))
     .map(([path, url]) => ({ path, name: path.split('/').pop(), url }))

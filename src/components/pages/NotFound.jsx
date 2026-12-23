@@ -1,6 +1,9 @@
+import useDocumentMeta from '../../hooks/useDocumentMeta';
 import Button from '../ui/Button';
 
-const NotFound = () => (
+const NotFound = () => {
+    useDocumentMeta('Page not found');
+    return (
     <section className="not-found">
         <div className="container">
             <p className="not-found__code" aria-hidden="true">404</p>
@@ -10,5 +13,6 @@ const NotFound = () => (
         </div>
     </section>
 );
+};
 
 export default NotFound;

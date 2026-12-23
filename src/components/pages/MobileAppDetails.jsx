@@ -1,3 +1,5 @@
+import { MotionConfig } from 'motion/react';
+import useDocumentMeta from '../../hooks/useDocumentMeta';
 import { useParams, Link } from 'react-router-dom';
 import { FaAppStoreIos, FaGooglePlay, FaGlobe, FaGithub, FaLink, FaArrowLeft } from 'react-icons/fa6';
 import Gallery from '../ui/Gallery';
@@ -16,6 +18,7 @@ const STORE_LABELS = {
 const MobileAppDetails = () => {
     const { id } = useParams();
     const app = apps.find((a) => a.id === id);
+    useDocumentMeta(app ? `${app.title} — Mobile app` : 'App not found', app?.description);
 
     if (!app) {
         return (
@@ -38,6 +41,7 @@ const MobileAppDetails = () => {
     ].filter(([, value]) => value);
 
     return (
+        <MotionConfig reducedMotion="user">
         <article className="app-detail">
             <div className="container">
                 <Link to="/mobile-apps" className="back-link">
@@ -47,7 +51,7 @@ const MobileAppDetails = () => {
                 <div className="app-detail__grid">
                     <div className="app-detail__device reveal">
                         <div className="phone-frame phone-frame--lg">
-                            <Gallery images={images} alt={`${app.title} screenshots`} autoPlay={3500} className="gallery--phone" />
+                            <Gallery images={images} alt={`${app.title} screenshots`} autoPlay={3500} className="gallery--phone" size={[720, 1580]} />
                         </div>
                     </div>
 
@@ -85,6 +89,7 @@ const MobileAppDetails = () => {
                 </div>
             </div>
         </article>
+        </MotionConfig>
     );
 };
 

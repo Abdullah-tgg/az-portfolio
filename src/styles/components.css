@@ -306,6 +306,17 @@
     border-radius: var(--radius);
     background: var(--bg-raised);
     box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.2s, transform 0.2s var(--ease-out), visibility 0s 0.2s;
+}
+
+.nav__menu.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.2s, transform 0.2s var(--ease-out);
 }
 
 .nav__menu-link {
@@ -361,6 +372,28 @@
     padding: 2rem var(--gutter) 2.5rem;
     background: var(--bg);
     overflow-y: auto;
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+    transition: clip-path 0.6s var(--ease-in-out), visibility 0s 0.6s;
+}
+
+.mobile-menu.is-open {
+    clip-path: inset(0 0 0 0);
+    visibility: visible;
+    transition: clip-path 0.6s var(--ease-in-out);
+}
+
+.mobile-menu li {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.mobile-menu.is-open li {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+    transition-delay: calc(0.15s + var(--i, 0) * 0.05s);
 }
 
 .mobile-menu__link {
@@ -711,23 +744,33 @@
     bottom: 0.85rem;
     translate: -50% 0;
     display: flex;
-    gap: 0.4rem;
-    padding: 0.4rem 0.6rem;
+    gap: 0;
+    padding: 0 0.3rem;
     border-radius: 999px;
     background: rgba(14, 14, 16, 0.55);
 }
 
+/* 24px tap target; the visible dot is drawn by ::before. */
 .gallery__dot {
-    width: 0.5rem;
-    height: 0.5rem;
+    display: grid;
+    place-items: center;
+    min-width: 24px;
+    height: 24px;
     padding: 0;
     border: 0;
+    background: none;
+}
+
+.gallery__dot::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.4);
     transition: width 0.3s var(--ease-out), background 0.3s;
 }
 
-.gallery__dot.is-active {
+.gallery__dot.is-active::before {
     width: 1.4rem;
     background: var(--text);
 }

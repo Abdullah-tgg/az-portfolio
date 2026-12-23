@@ -1,3 +1,4 @@
+import { MotionConfig } from 'motion/react';
 import { useCallback, useState } from 'react';
 import { FaArrowRight } from 'react-icons/fa6';
 import PageHero from '../ui/PageHero';
@@ -12,7 +13,7 @@ const DesignGallery = ({ hero, items }) => {
     const close = useCallback(() => setActive(null), []);
 
     return (
-        <>
+        <MotionConfig reducedMotion="user">
             <PageHero
                 {...hero}
                 credit={{ image: abeeraImg, name: 'Designed by Abeera Zafar', role: 'Lead Designer at Nexmax' }}
@@ -25,7 +26,7 @@ const DesignGallery = ({ hero, items }) => {
                             <li key={item.id}>
                                 <button type="button" className="project-card" onClick={() => setActive(item)} data-cursor="Open">
                                     <span className="project-card__media">
-                                        <img src={resolveImage(item.images[0], 'thumb')} alt="" loading="lazy" />
+                                        <img src={resolveImage(item.images[0], 'thumb')} alt="" loading="lazy" width="800" height="600" />
                                     </span>
                                     <span className="project-card__meta">
                                         <span className="project-card__title">{item.title.trim()}</span>
@@ -42,7 +43,7 @@ const DesignGallery = ({ hero, items }) => {
             </section>
 
             <ProjectModal item={active} onClose={close} />
-        </>
+        </MotionConfig>
     );
 };
 

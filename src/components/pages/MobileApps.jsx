@@ -1,3 +1,4 @@
+import useDocumentMeta from '../../hooks/useDocumentMeta';
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { FaArrowRight } from 'react-icons/fa6';
@@ -32,7 +33,9 @@ const AppCard = ({ app }) => {
     );
 };
 
-const MobileApps = () => (
+const MobileApps = () => {
+    useDocumentMeta('Mobile Apps', 'Production iOS and Android apps built end to end by Nexmax — React Native, payments and store releases.');
+    return (
     <>
         <PageHero
             eyebrow="Development · Mobile Apps"
@@ -51,5 +54,6 @@ const MobileApps = () => (
         </section>
     </>
 );
+};
 
 export default MobileApps;

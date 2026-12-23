@@ -16,7 +16,7 @@ const Footer = () => {
     <footer className="site-footer">
         <div className="container">
             <div className="site-footer__cta">
-                <RevealText as="p" className="site-footer__headline">
+                <RevealText as="h2" className="site-footer__headline">
                     Have a book or an app <span className="serif">in mind?</span>
                 </RevealText>
                 <Button to="/#contact">Let&apos;s talk</Button>

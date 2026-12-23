@@ -49,7 +49,7 @@ const ScrollSync = () => {
                 lenis.resize();
                 frame = requestAnimationFrame(() =>
                     lenis.scrollTo(target, { offset: HEADER_OFFSET, duration: 1.2, force: true }));
-            } else if (tries++ < 60) {
+            } else if (tries++ < 180) {
                 frame = requestAnimationFrame(seek);
             }
         };

@@ -36,6 +36,7 @@ scroll-driven animation, deployed as a static site to GitHub Pages.
   scroll velocity, mouse drag-to-scroll testimonials with a progress bar, and a
   paper plane that launches when the contact form sends (EmailJS is loaded only
   on submit).
+- **Per-page titles and descriptions** via `src/hooks/useDocumentMeta.js`.
 - **Reduced motion respected** — no preloader, cursor or split text; content shows
   immediately for visitors who ask for less motion.
 - **Home** — hero with a floating collage of real work, a scroll-reactive "recent
@@ -118,10 +119,29 @@ The original PNG/JPGs stay in the repo; only the converted WebP files ship.
 | `/mobile-apps/:id` | `MobileAppDetails` | App detail with screenshots, stack & store links |
 | `*` | `NotFound` | 404 page |
 
-The site is served from the root of `nexmax.org`, so there's no base path. The
-build copies `index.html` to `404.html`, which GitHub Pages serves for any
-unknown path; React Router then renders the right page, so refreshes and deep
-links work.
+The site is served from the root of `nexmax.org`, so there's no base path.
+GitHub Pages has no SPA rewrites, so the build (see `vite.config.js`):
+
+- writes a copy of `index.html` for every known route as `<route>.html`
+  (e.g. `kdp-designs.html`, `mobile-apps/nsuna.html`, `ebook-details/3.html`)
+  plus `mobile-apps/index.html`, so each page is served with a 200 and can be
+  indexed;
+- writes `404.html` for anything else, where React Router shows the
+  "Page not found" page.
+
+New apps and ebooks in the JSON data get their route files automatically.
+
+## Performance
+
+Lighthouse (mobile, simulated slow 4G) on the production build: Performance
+~80, Accessibility 100, Best Practices 100, SEO 100 on home, ebooks and app
+pages. What keeps it there:
+
+- Only the shell and the hero are in the first JS bundle (~147 KB gzip):
+  every route, the home sections below the hero, Motion, EmailJS and the
+  3D layer are separate chunks.
+- Images are WebP at the size they're shown, with intrinsic width/height.
+- Fonts are self-hosted; there are no third-party scripts on first load.
 
 ## Adding content
 

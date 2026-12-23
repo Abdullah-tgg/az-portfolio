@@ -6,7 +6,8 @@ const SWIPE = 60; // px of drag that counts as a swipe
 
 // Image slideshow: arrows, dots, keyboard arrows and swipe/drag.
 // `autoPlay` (ms) advances on its own until the visitor interacts.
-const Gallery = ({ images, alt, autoPlay = 0, className = '' }) => {
+// `size` is the images' intrinsic width/height, so the browser can reserve space.
+const Gallery = ({ images, alt, autoPlay = 0, className = '', size = [1600, 1200] }) => {
     const [[index, direction], setState] = useState([0, 0]);
     const [paused, setPaused] = useState(false);
     const count = images.length;
@@ -46,6 +47,8 @@ const Gallery = ({ images, alt, autoPlay = 0, className = '' }) => {
                         src={images[index]}
                         alt={`${alt} — image ${index + 1} of ${count}`}
                         className="gallery__image"
+                        width={size[0]}
+                        height={size[1]}
                         custom={direction}
                         variants={{
                             enter: (d) => ({ x: d >= 0 ? '30%' : '-30%', opacity: 0 }),

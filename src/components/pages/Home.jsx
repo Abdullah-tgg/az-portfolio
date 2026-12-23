@@ -1,29 +1,23 @@
+import useDocumentMeta from '../../hooks/useDocumentMeta';
 import HomeHero from '../home/HomeHero';
 import HeroScene3D from '../home/HeroScene3D';
-import WorkMarquee from '../home/WorkMarquee';
-import Services from '../home/Services';
-import Stats from '../home/Stats';
-import RingShowcase from '../home/RingShowcase';
-import AppsShowcase from '../home/AppsShowcase';
-import Studio from '../home/Studio';
-import KineticBand from '../home/KineticBand';
-import Testimonials from '../home/Testimonials';
-import Contact from '../home/Contact';
+import { lazy, Suspense } from 'react';
 
-const Home = () => (
+// Everything below the hero is a separate chunk, so the first paint only
+// waits for the hero's code.
+const BelowTheFold = lazy(() => import('../home/BelowTheFold'));
+
+const Home = () => {
+    useDocumentMeta();
+    return (
     <>
         <HeroScene3D />
         <HomeHero />
-        <WorkMarquee />
-        <Services />
-        <Stats />
-        <RingShowcase />
-        <AppsShowcase />
-        <Studio />
-        <KineticBand />
-        <Testimonials />
-        <Contact />
+        <Suspense fallback={<div style={{ minHeight: '200vh' }} aria-busy="true" />}>
+            <BelowTheFold />
+        </Suspense>
     </>
 );
+};
 
 export default Home;

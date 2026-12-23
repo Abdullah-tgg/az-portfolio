@@ -2,15 +2,19 @@ import { useRef } from 'react';
 import { gsap, useGSAP, hasFinePointer, prefersReducedMotion } from '../../motion/gsap';
 import RevealText from '../../motion/RevealText';
 import Button from '../ui/Button';
-import { resolveImage, resolveScreen } from '../../assets/imageMap.js';
+import cardA from '../../assets/images/design/exprealty-LeadMagnet.png?w=800&format=webp&quality=78';
+import cardB from '../../assets/images/design/BocciaforBeginners.png?w=800&format=webp&quality=78';
+import cardC from '../../assets/images/design/PlannersforBallpallayaUniversity-mockup.png?w=800&format=webp&quality=78';
+import cardD from '../../assets/images/design/Setthetoneebook.png?w=800&format=webp&quality=78';
+import heroScreen from '../../assets/images/apps/nsuna/n2.png?screen=iphone&w=720&format=webp&quality=82';
 
 // Real work, floating in a loose stack. Each card drifts at its own depth when
 // the pointer moves and scatters as the visitor scrolls away from the hero.
 const CARDS = [
-    { src: 'exprealty-LeadMagnet.png', alt: 'EXP Realty lead magnet design', className: 'hero-card--a', depth: 1.2 },
-    { src: 'BocciaforBeginners.png', alt: 'Boccia for Beginners KDP book', className: 'hero-card--b', depth: 0.7 },
-    { src: 'PlannersforBallpallayaUniversity-mockup.png', alt: 'University planner designs', className: 'hero-card--c', depth: 1.6 },
-    { src: 'Setthetoneebook.png', alt: 'Set the Tone Kindle book', className: 'hero-card--d', depth: 0.9 },
+    { src: cardA, alt: 'EXP Realty lead magnet design', className: 'hero-card--a', depth: 1.2 },
+    { src: cardB, alt: 'Boccia for Beginners KDP book', className: 'hero-card--b', depth: 0.7 },
+    { src: cardC, alt: 'University planner designs', className: 'hero-card--c', depth: 1.6 },
+    { src: cardD, alt: 'Set the Tone Kindle book', className: 'hero-card--d', depth: 0.9 },
 ];
 
 const HomeHero = () => {
@@ -73,14 +77,14 @@ const HomeHero = () => {
                     {CARDS.map((card) => (
                         <div key={card.src} className={`hero-card ${card.className}`} data-depth={card.depth}>
                             <div className="hero-float">
-                                <img src={resolveImage(card.src, 'thumb')} alt="" />
+                                <img src={card.src} alt="" width="800" height="600" />
                             </div>
                         </div>
                     ))}
                     <div className="hero-phone" data-depth="1.4">
                         <div className="hero-float">
                             <div className="phone-frame">
-                                <img src={resolveScreen('n2.png')} alt="" />
+                                <img src={heroScreen} alt="" width="720" height="1580" />
                             </div>
                         </div>
                     </div>

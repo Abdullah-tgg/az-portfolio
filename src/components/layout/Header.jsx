@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'motion/react';
 import { useLenis } from 'lenis/react';
 import { FaChevronDown } from 'react-icons/fa6';
 import Button from '../ui/Button';
@@ -27,6 +26,7 @@ const Header = () => {
     const [menuOpen, setMenuOpen] = useState(false);
     const [designOpen, setDesignOpen] = useState(false);
     const lastY = useRef(0);
+    const designPointer = useRef('');
 
     // Solid background once scrolled; hide while scrolling down, show on the way up.
     const lenis = useLenis(({ scroll }) => {
@@ -84,28 +84,25 @@ const Header = () => {
                             className="nav__link"
                             aria-expanded={designOpen}
                             aria-controls="design-menu"
-                            onClick={() => setDesignOpen((open) => !open)}
+                            onPointerDown={(event) => { designPointer.current = event.pointerType; }}
+                            onClick={() => {
+                                // A mouse already opened it on hover, so a click shouldn't
+                                // close it; keyboard and touch toggle.
+                                if (designPointer.current === 'mouse') setDesignOpen(true);
+                                else setDesignOpen((open) => !open);
+                                designPointer.current = '';
+                            }}
                         >
                             Design <FaChevronDown aria-hidden="true" className="nav__chevron" />
                         </button>
-                        <AnimatePresence>
-                            {designOpen && (
-                                <motion.ul
-                                    id="design-menu"
-                                    className="nav__menu"
-                                    initial={{ opacity: 0, y: -8 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, y: -8 }}
-                                    transition={{ duration: 0.2 }}
-                                >
-                                    {DESIGN_LINKS.map((link) => (
-                                        <li key={link.to}>
-                                            <NavLink to={link.to} className="nav__menu-link">{link.label}</NavLink>
-                                        </li>
-                                    ))}
-                                </motion.ul>
-                            )}
-                        </AnimatePresence>
+                        {/* Always rendered; CSS animates it in and out (no animation library in the first bundle). */}
+                        <ul id="design-menu" className={`nav__menu ${designOpen ? 'is-open' : ''}`} inert={!designOpen}>
+                            {DESIGN_LINKS.map((link) => (
+                                <li key={link.to}>
+                                    <NavLink to={link.to} className="nav__menu-link">{link.label}</NavLink>
+                                </li>
+                            ))}
+                        </ul>
                     </div>
                     <NavLink to="/mobile-apps" className="nav__link">Apps</NavLink>
                     <NavLink to="/blogs" className="nav__link">Blog</NavLink>
@@ -125,33 +122,22 @@ const Header = () => {
                 </button>
             </div>
 
-            <AnimatePresence>
-                {menuOpen && (
-                    <motion.nav
-                        id="mobile-menu"
-                        className="mobile-menu"
-                        aria-label="Main"
-                        initial={{ clipPath: 'inset(0 0 100% 0)' }}
-                        animate={{ clipPath: 'inset(0 0 0% 0)' }}
-                        exit={{ clipPath: 'inset(0 0 100% 0)' }}
-                        transition={{ duration: 0.6, ease: [0.65, 0, 0.35, 1] }}
-                    >
-                        <ul>
-                            {MENU_LINKS.map((link, i) => (
-                                <motion.li
-                                    key={link.to}
-                                    initial={{ y: 40, opacity: 0 }}
-                                    animate={{ y: 0, opacity: 1 }}
-                                    transition={{ delay: 0.15 + i * 0.05, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                                >
-                                    <Link to={link.to} className="mobile-menu__link">{link.label}</Link>
-                                </motion.li>
-                            ))}
-                        </ul>
-                        <p className="mobile-menu__foot">Islamabad, Pakistan · Design &amp; Mobile Development</p>
-                    </motion.nav>
-                )}
-            </AnimatePresence>
+            {/* Always rendered and `inert` while closed; CSS wipes it open and staggers the links. */}
+            <nav
+                id="mobile-menu"
+                className={`mobile-menu ${menuOpen ? 'is-open' : ''}`}
+                aria-label="Main"
+                inert={!menuOpen}
+            >
+                <ul>
+                    {MENU_LINKS.map((link, i) => (
+                        <li key={link.to} style={{ '--i': i }}>
+                            <Link to={link.to} className="mobile-menu__link">{link.label}</Link>
+                        </li>
+                    ))}
+                </ul>
+                <p className="mobile-menu__foot">Islamabad, Pakistan · Design &amp; Mobile Development</p>
+            </nav>
         </header>
     );
 };

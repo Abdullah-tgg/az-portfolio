@@ -1,6 +1,5 @@
 import { lazy, Suspense } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
-import { MotionConfig, motion } from 'motion/react';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import Whatsapp from './components/layout/Whatsapp';
@@ -29,21 +28,13 @@ const App = () => {
     const { pathname } = useLocation();
 
     return (
-        // reducedMotion="user": Motion skips transform animations for visitors who ask for less motion.
-        <MotionConfig reducedMotion="user">
         <SmoothScroll>
             <a href="#main" className="skip-link">Skip to content</a>
             <Preloader />
             <Cursor />
             <Header />
-            {/* Each new page slides in. Keyed on the path so it replays per route. */}
-            <motion.main
-                id="main"
-                key={pathname}
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            >
+            {/* Each new page slides in (CSS animation). Keyed on the path so it replays per route. */}
+            <main id="main" key={pathname} className="page-enter">
                     <Suspense fallback={<PageFallback />}>
                         <Routes>
                             <Route path="/" element={<Home />} />
@@ -57,11 +48,10 @@ const App = () => {
                             <Route path="*" element={<NotFound />} />
                         </Routes>
                     </Suspense>
-            </motion.main>
+            </main>
             <Footer />
             <Whatsapp />
         </SmoothScroll>
-        </MotionConfig>
     );
 };
 
