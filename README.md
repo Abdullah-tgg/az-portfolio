@@ -47,7 +47,7 @@ a static site to GitHub Pages.
 | Build tool | [Vite 8](https://vite.dev/) (Rolldown) |
 | Routing | [React Router 7](https://reactrouter.com/) |
 | Styling | [Bootstrap 5](https://getbootstrap.com/) + custom CSS |
-| Carousels | [Swiper 12](https://swiperjs.com/) & [react-responsive-carousel](https://www.npmjs.com/package/react-responsive-carousel) |
+| Carousels | [Swiper 14](https://swiperjs.com/) & [react-responsive-carousel](https://www.npmjs.com/package/react-responsive-carousel) |
 | Email | [@emailjs/browser](https://www.emailjs.com/) |
 | Linting | [ESLint 9](https://eslint.org/) (flat config) |
 | Deployment | [gh-pages](https://www.npmjs.com/package/gh-pages) → GitHub Pages |
