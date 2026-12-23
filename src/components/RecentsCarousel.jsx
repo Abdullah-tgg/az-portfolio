@@ -2,21 +2,11 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, FreeMode } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/free-mode';
+import { imagesInFolder } from '../assets/imageMap.js';
 
-// Eagerly bundle every image dropped into `assets/images/recents`. New files
-// added to that folder show up automatically — no JSON to maintain.
-const recentModules = import.meta.glob(
-    '../assets/images/recents/*.{png,jpg,jpeg,gif,svg,webp}',
-    { eager: true, import: 'default' }
-);
-
-const recents = Object.entries(recentModules)
-    .sort(([a], [b]) => {
-        const aName = a.split('/').pop();
-        const bName = b.split('/').pop();
-        return aName.localeCompare(bName, undefined, { numeric: true });
-    })
-    .map(([path, url]) => ({ path, url }));
+// Every image dropped into `assets/images/recents` shows up automatically,
+// converted to an 800px WebP thumbnail at build time (see imageMap.js).
+const recents = imagesInFolder('recents', 'thumb');
 
 const RecentsCarousel = () => {
     if (recents.length === 0) return null;

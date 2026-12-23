@@ -1,4 +1,4 @@
-import nexmaxLogo from '../assets/images/brand/nexmax-logo.png'
+import nexmaxLogo from '../assets/images/brand/nexmax-logo.png?w=600&format=webp'
 
 const Hero = ({ content, image }) => {
     const { title, subtitle } = content;

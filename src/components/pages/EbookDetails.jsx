@@ -13,7 +13,7 @@ const EbookDetails = () => {
             <div className="container py-5 my-5">
                 <section className="py-5 my-5">
                     <div className="text-center mb-5">
-                        <img className="img-fluid w-50" src={resolveImage(project.thumbnail)} style={{
+                        <img className="img-fluid w-50" src={resolveImage(project.images?.[0])} alt={project.title} style={{
                             height: '350px',
                             objectFit: 'cover',
                             objectPosition: 'center',
@@ -26,9 +26,9 @@ const EbookDetails = () => {
                     <p className="mb-0"><strong className="text-secondary">Formats:</strong> {project.formats.join(', ')}</p>
                     <p className="mb-0"><strong className="text-secondary">Deliverables:</strong> {project.deliverables}</p>
                     {
-                        project.images && project.images >= 1 &&
-                        project.images.map((image, index) => (
-                            <img className="img-fluid" key={index} src={resolveImage(image)} alt={`Image ${index + 1}`} />
+                        project.images?.length > 1 &&
+                        project.images.slice(1).map((image, index) => (
+                            <img className="img-fluid mt-4" key={image} src={resolveImage(image)} alt={`${project.title} image ${index + 2}`} loading="lazy" />
                         ))}
 
                 </section>

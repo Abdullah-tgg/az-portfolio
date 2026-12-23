@@ -34,14 +34,12 @@ const Testimonials = () => {
                         modules={[Autoplay]}>
                         {Testimonails.map((testimonial, index) => (
                             <SwiperSlide key={index}>
-                                <div className="card testimonial-card" style={{
-                                    height: '220px'
-                                }}>
+                                <div className="card testimonial-card h-100">
                                     <div className="card-body">
                                         <p className="text-end mb-0">
                                             <i className="fa-solid fa-quote-right text-secondary fa-3x"></i>
                                         </p>
-                                        <p className='card-text text-truncate'>
+                                        <p className='card-text'>
                                             {testimonial.review}
                                         </p>
                                         <div className="user-info">
@@ -57,7 +55,7 @@ const Testimonials = () => {
                                                         alt={testimonial.country}
                                                     />
                                                 ) : (
-                                                    testimonial.country ? null : testimonial.location || 'Unknown Location'
+                                                    testimonial.location || null
                                                 )}
                                             </p>
 

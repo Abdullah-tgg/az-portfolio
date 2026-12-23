@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import Hero from '../Hero.jsx';
 import MobileApps from '../../assets/data/mobile-apps.json';
 import { resolveImage } from '../../assets/imageMap.js';
-import abdullahImg from '../../assets/images/team/abdullah.png';
+import abdullahImg from '../../assets/images/team/abdullah.png?w=320&format=webp';
 
 const MobileAppsPage = () => {
     const heroContent = {
@@ -43,7 +43,7 @@ const MobileAppsPage = () => {
                                             </div>
                                         </div>
                                         <img
-                                            src={resolveImage(app.thumbnail)}
+                                            src={resolveImage(app.thumbnail, 'thumb')}
                                             alt={app.title}
                                             className="img-fluid rounded ebook-img w-100"
                                             style={{ objectFit: 'cover', height: '280px', background: '#f5f5f7' }}

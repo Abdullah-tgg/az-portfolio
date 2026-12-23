@@ -3,7 +3,7 @@ import KDPBooks from '../../assets/data/kdp-books.json';
 import { resolveImage } from '../../assets/imageMap.js';
 import { Carousel } from 'react-responsive-carousel';
 import "react-responsive-carousel/lib/styles/carousel.min.css"; // Import carousel styles
-import abeeraImg from '../../assets/images/team/abeera-zafar.png';
+import abeeraImg from '../../assets/images/team/abeera-zafar.png?w=320&format=webp';
 
 const KDPDesigns = () => {
 
@@ -42,7 +42,7 @@ const KDPDesigns = () => {
                                         </div>
                                     </div>
                                     <img
-                                        src={resolveImage(book.images[0])}
+                                        src={resolveImage(book.images[0], 'thumb')}
                                         alt={book.title}
                                         className="img-fluid rounded ebook-img w-100"
                                         style={{ objectFit: 'cover', height: '280px' }}

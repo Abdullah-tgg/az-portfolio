@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
 
-import EbooksImg from '../assets/images/services/1.png'
-import KdpImg from '../assets/images/services/2.png'
-import MobileImg from '../assets/images/services/3.png'
+import EbooksImg from '../assets/images/services/1.png?w=1000&format=webp'
+import KdpImg from '../assets/images/services/2.png?w=1000&format=webp'
+import MobileImg from '../assets/images/services/3.png?w=1000&format=webp'
 
 const services = [
     {

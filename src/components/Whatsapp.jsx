@@ -1,4 +1,4 @@
-import whatsappIcon from '../assets/images/icons/icon-whatsapp.png'
+import whatsappIcon from '../assets/images/icons/icon-whatsapp.png?w=160&format=webp'
 
 const Whatsapp = () => {
     return (

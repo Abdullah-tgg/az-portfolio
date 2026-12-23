@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import abdullahImg from '../assets/images/team/abdullah.png'
-import abeeraImg from '../assets/images/team/abeera-zafar.png'
+import abdullahImg from '../assets/images/team/abdullah.png?w=320&format=webp'
+import abeeraImg from '../assets/images/team/abeera-zafar.png?w=320&format=webp'
 
 const About = () => {
     return (<>

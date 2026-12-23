@@ -12788,7 +12788,7 @@ html {
 
 .masthead-bg {
     background-color: var(--bs-primary);
-    background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0% 100%), url('./assets/images/backgrounds/hero-bg.jpg');
+    background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0% 100%), var(--masthead-image);
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -12915,10 +12915,15 @@ html {
 
 .testimonials {
     background-color: #000;
-    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('./assets/images/backgrounds/testimonial-bg.jpg');
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), var(--testimonials-image);
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
+}
+
+/* Full-length reviews: let every slide in a row stretch to the tallest card. */
+.testimonials .swiper-slide {
+    height: auto;
 }
 
 .testimonial-card:hover {

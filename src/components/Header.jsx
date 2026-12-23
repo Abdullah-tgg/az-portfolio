@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import nexmaxLogo from '../assets/images/brand/nexmax-logo.png';
+import nexmaxLogo from '../assets/images/brand/nexmax-logo.png?w=600&format=webp';
 
 const Header = () => {
     const location = useLocation();
