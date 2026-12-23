@@ -14,6 +14,7 @@ import { MathUtils } from 'three';
 import { OBJECTS, CARD_ASPECT, PHONE } from './stations';
 import { createScrollLayout } from './scrollLayout';
 import Ring from './Ring';
+import AppPhone from './AppPhone';
 import { resolveImage, resolveScreen } from '../assets/imageMap.js';
 
 // ---------- Objects ----------
@@ -120,15 +121,18 @@ const Traveler = ({ object, layout, progressRef, ready, children }) => {
 
 // ---------- Scene ----------
 
-// Is the showcase ring's section on (or near) the screen?
-const ringStageNear = (margin) => {
-    const stage = document.querySelector('.ring__stage');
-    if (!stage) return false;
-    const rect = stage.getBoundingClientRect();
+// Is a DOM-anchored 3D section on (or near) the screen?
+const near = (selector, margin) => {
+    const el = document.querySelector(selector);
+    if (!el) return false;
+    const rect = el.getBoundingClientRect();
     return rect.bottom > -margin && rect.top < window.innerHeight + margin;
 };
+const RING = '.ring__stage';
+const APPS = '.apps-showcase';
+const anySectionNear = (margin) => near(RING, margin) || near(APPS, margin);
 
-const Scene = ({ ready, onRingReady }) => {
+const Scene = ({ ready, onRingReady, onAppsReady }) => {
     const { setFrameloop } = useThree();
     // Created once: { layout, measure, progress }. measure() updates `layout` in
     // place; the per-frame progress value lives in a ref.
@@ -149,15 +153,18 @@ const Scene = ({ ready, onRingReady }) => {
         };
     }, [scroll]);
 
-    // The ring (and its 30 textures) loads only as the visitor approaches it.
+    // The ring (30 textures) and the app phone (5 screens) load only as the
+    // visitor approaches them.
     const [ringMounted, setRingMounted] = useState(false);
+    const [appsMounted, setAppsMounted] = useState(false);
 
     // Rendering stops while nothing 3D is on screen (hero objects gone, ring
     // out of view); scrolling back to either restarts it.
     useEffect(() => {
         const onScroll = () => {
-            if (scroll.progress() < 1.98 || ringStageNear(200)) setFrameloop('always');
-            if (ringStageNear(window.innerHeight * 1.5)) setRingMounted(true);
+            if (scroll.progress() < 1.98 || anySectionNear(200)) setFrameloop('always');
+            if (near(RING, window.innerHeight * 1.5)) setRingMounted(true);
+            if (near(APPS, window.innerHeight * 1.5)) setAppsMounted(true);
         };
         onScroll();
         window.addEventListener('scroll', onScroll, { passive: true });
@@ -166,7 +173,7 @@ const Scene = ({ ready, onRingReady }) => {
 
     useFrame(() => {
         progressRef.current = scroll.progress();
-        if (progressRef.current >= 1.999 && !ringStageNear(200)) setFrameloop('never');
+        if (progressRef.current >= 1.999 && !anySectionNear(200)) setFrameloop('never');
     }, -1); // before the travellers read it
 
     return (
@@ -182,6 +189,11 @@ const Scene = ({ ready, onRingReady }) => {
                 // Its own boundary: the hero never waits for the ring's textures.
                 <Suspense fallback={null}>
                     <Ring onReady={onRingReady} />
+                </Suspense>
+            )}
+            {appsMounted && (
+                <Suspense fallback={null}>
+                    <AppPhone onReady={onAppsReady} />
                 </Suspense>
             )}
         </>
@@ -219,7 +231,7 @@ class SceneBoundary extends Component {
     render() { return this.state.failed ? null : this.props.children; }
 }
 
-const Stage = ({ onReady, onRingReady, onError }) => {
+const Stage = ({ onReady, onRingReady, onAppsReady, onError }) => {
     const [ready, setReady] = useState(false);
     const [dpr, setDpr] = useState(1.75);
 
@@ -241,7 +253,7 @@ const Stage = ({ onReady, onRingReady, onError }) => {
                 <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(1.75)} flipflops={3} onFallback={() => setDpr(1)} />
                 <Suspense fallback={null}>
                     <Lighting />
-                    <Scene ready={ready} onRingReady={onRingReady} />
+                    <Scene ready={ready} onRingReady={onRingReady} onAppsReady={onAppsReady} />
                     <Ready onReady={handleReady} />
                 </Suspense>
             </Canvas>

@@ -4,6 +4,7 @@ import WorkMarquee from '../home/WorkMarquee';
 import Services from '../home/Services';
 import Stats from '../home/Stats';
 import RingShowcase from '../home/RingShowcase';
+import AppsShowcase from '../home/AppsShowcase';
 import Studio from '../home/Studio';
 import Testimonials from '../home/Testimonials';
 import Contact from '../home/Contact';
@@ -16,6 +17,7 @@ const Home = () => (
         <Services />
         <Stats />
         <RingShowcase />
+        <AppsShowcase />
         <Studio />
         <Testimonials />
         <Contact />

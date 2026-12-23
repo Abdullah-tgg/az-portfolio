@@ -20,7 +20,7 @@ const Testimonials = () => {
         <section className="section testimonials" id="testimonials">
             <div className="container testimonials__head">
                 <SectionHeading
-                    index="05"
+                    index="06"
                     eyebrow="Kind words"
                     title={<>What our clients <span className="serif">say.</span></>}
                 />

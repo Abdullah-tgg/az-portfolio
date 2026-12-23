@@ -46,7 +46,7 @@ const Contact = () => {
             <div className="container contact__inner">
                 <div className="contact__intro">
                     <SectionHeading
-                        index="06"
+                        index="07"
                         eyebrow="Contact"
                         title={<>Let&apos;s make something <span className="serif">worth opening.</span></>}
                         intro="Tell us about the book, the app or the idea. We usually reply within a day."

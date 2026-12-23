@@ -510,6 +510,190 @@
     }
 }
 
+/* ---------- App development (sticky phone) ---------- */
+
+.apps-showcase-wrap {
+    padding-top: var(--section);
+}
+
+/* Tall section; its inner frame sticks while the apps scroll past. */
+.apps-showcase {
+    position: relative;
+}
+
+.apps-showcase__sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.apps-showcase__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: clamp(2rem, 5vw, 6rem);
+    align-items: center;
+    padding-top: var(--header-h);
+}
+
+.apps-showcase__index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 0 2rem;
+    padding: 0;
+    list-style: none;
+}
+
+.apps-showcase__index button {
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: none;
+    color: var(--text-muted);
+    font-size: var(--step--1);
+    transition: color 0.3s, border-color 0.3s, background 0.3s;
+}
+
+.apps-showcase__index button:hover {
+    color: var(--text);
+    border-color: var(--line-strong);
+}
+
+.apps-showcase__index button.is-active {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
+}
+
+.apps-showcase__panel {
+    display: grid;
+    gap: 1rem;
+    max-width: 34rem;
+}
+
+.apps-showcase__count {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    color: var(--accent);
+    font-size: var(--step--1);
+    font-variant-numeric: tabular-nums;
+}
+
+.apps-showcase__title {
+    font-size: var(--step-4);
+}
+
+.apps-showcase__tagline {
+    color: var(--accent);
+    font-size: var(--step-1);
+}
+
+.apps-showcase__text {
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.apps-showcase__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-self: start;
+    margin-top: 0.5rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 0.2rem;
+    transition: border-color 0.3s;
+}
+
+.apps-showcase__link:hover {
+    border-color: var(--text);
+}
+
+/* The 3D phone is drawn over this box; without 3D the CSS phone shows. */
+.apps-showcase__stage {
+    position: relative;
+    height: min(72svh, 700px);
+    display: grid;
+    place-items: center;
+}
+
+.apps-showcase__fallback {
+    position: relative;
+    width: auto;
+    height: 100%;
+    transform: rotate(-4deg);
+}
+
+/* Absolutely placed so the screenshots' intrinsic size can't stretch the frame. */
+.apps-showcase__fallback img {
+    position: absolute;
+    /* Explicit box: for images, width:auto ignores left/right insets. ~10px bezel. */
+    left: 3.4%;
+    top: 1.6%;
+    width: 93.2%;
+    height: 96.8%;
+    border-radius: 11% / 5.2%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.6s var(--ease-out);
+}
+
+.apps-showcase__fallback img.is-active {
+    opacity: 1;
+}
+
+.apps-showcase__progress {
+    position: absolute;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: 2rem;
+    height: 2px;
+    background: var(--line);
+}
+
+.apps-showcase__progress span {
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transform-origin: left;
+    transition: transform 0.6s var(--ease-out);
+}
+
+@media (min-width: 900px) {
+    .has-3d-apps .apps-showcase__fallback {
+        visibility: hidden;
+    }
+}
+
+@media (max-width: 899px) {
+    .apps-showcase__inner {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        gap: 1.25rem;
+    }
+
+    .apps-showcase__stage {
+        order: -1;
+        height: 34svh;
+    }
+
+    .apps-showcase__title {
+        font-size: var(--step-3);
+    }
+
+    .apps-showcase__text {
+        display: none; /* keep the frame within one screen on phones */
+    }
+
+    .apps-showcase__index {
+        margin-bottom: 1rem;
+    }
+}
+
 /* ---------- Studio ---------- */
 
 .studio__inner {
