@@ -25,7 +25,9 @@
     "thumbnail": "../../src/assets/images/apps/loadme/screens/ld1.png",
     "images": [
       "../../src/assets/images/apps/loadme/screens/ld1.png",
-      "../../src/assets/images/apps/loadme/screens/ld2.png"
+      "../../src/assets/images/apps/loadme/screens/ld2.png",
+      "../../src/assets/images/apps/loadme/screens/ld3.png",
+      "../../src/assets/images/apps/loadme/screens/ld4.png"
     ]
   },
   {
