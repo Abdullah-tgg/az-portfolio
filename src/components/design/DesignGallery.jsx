@@ -16,7 +16,7 @@ const DesignGallery = ({ hero, items }) => {
         <MotionConfig reducedMotion="user">
             <PageHero
                 {...hero}
-                credit={{ image: abeeraImg, name: 'Designed by Abeera Zafar', role: 'Lead Designer at Nexmax' }}
+                credit={{ image: abeeraImg, name: 'Designed by Abeera Zafar', role: 'Designer & Content Creator at Nexmax' }}
             />
 
             <section className="section section--tight">

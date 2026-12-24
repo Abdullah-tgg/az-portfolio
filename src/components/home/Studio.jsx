@@ -6,8 +6,8 @@ import abeeraImg from '../../assets/images/team/abeera-zafar.png?w=480&format=we
 const TEAM = [
     {
         name: 'Abeera Zafar',
-        role: 'Lead Designer',
-        focus: 'Ebooks, lead magnets, KDP covers, brand collateral.',
+        role: 'Designer & Content Creator',
+        focus: 'Ebooks, KDP covers, social media content and AI-generated content.',
         image: abeeraImg,
     },
     {
@@ -27,9 +27,10 @@ const Studio = () => (
                     title="Who we are"
                 />
                 <p className="studio__text reveal">
-                    Nexmax is a two-person studio: Abeera does the design and Abdullah does the
-                    engineering. We work with founders, publishers and small teams on lead-magnet
-                    ebooks, KDP book covers, web and mobile apps, and AI features.
+                    Nexmax is a two-person studio: Abeera does the design and content, and Abdullah
+                    does the engineering. We work with founders, publishers and small teams on
+                    lead-magnet ebooks, KDP book covers, social media content, web and mobile apps,
+                    and AI features.
                 </p>
                 <div className="reveal">
                     <Button to="/DetailedAbout" variant="ghost">More about us</Button>

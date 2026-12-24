@@ -8,10 +8,10 @@ import abeeraImg from '../../assets/images/team/abeera-zafar.png?w=640&format=we
 const PEOPLE = [
     {
         name: 'Abeera Zafar',
-        role: 'Lead Designer',
+        role: 'Designer & Content Creator',
         image: abeeraImg,
-        bio: 'Abeera is a content designer who specialises in marketing material: ebooks, workbooks, lead magnets, KDP book covers, fillable PDFs, flyers and brochures. She has designed more than 200 lead magnets for over 50 businesses.',
-        skills: ['Lead-magnet ebook design', 'KDP & Kindle book covers', 'Workbooks, checklists, interactive PDFs', 'Flyers, brochures, social-media templates'],
+        bio: 'Abeera is a designer and content creator. She designs marketing material such as ebooks, workbooks, lead magnets, KDP book covers, fillable PDFs, flyers and brochures, and creates social media content, using AI tools to generate copy and visuals faster. She has designed more than 200 lead magnets for over 50 businesses.',
+        skills: ['Lead-magnet ebook design', 'KDP & Kindle book covers', 'Workbooks, checklists, interactive PDFs', 'Social media content: posts, carousels, reels', 'AI content generation: copy, images and visuals', 'Flyers, brochures and brand collateral'],
     },
     {
         name: 'Abdullah',
@@ -37,7 +37,7 @@ const DetailedAbout = () => {
                 <p>
                     Nexmax is a two-person studio that helps founders, publishers and small teams turn
                     rough ideas into things people actually use. We work across two crafts under one
-                    roof: <strong>design</strong> (lead-magnet ebooks, KDP book covers, brand collateral)
+                    roof: <strong>design and content</strong> (lead-magnet ebooks, KDP book covers, social media and AI-generated content)
                     and <strong>engineering</strong> (web and mobile apps, AI features, video and real-time).
                 </p>
                 <p>

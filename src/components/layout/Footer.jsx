@@ -25,7 +25,7 @@ const Footer = () => {
             <div className="site-footer__grid">
                 <div>
                     <p className="site-footer__label">Studio</p>
-                    <p>A small design and development studio. Ebooks, book covers, web and mobile apps.</p>
+                    <p>A small design and development studio. Ebooks, book covers, social media content, web and mobile apps.</p>
                 </div>
                 <div>
                     <p className="site-footer__label">Location</p>

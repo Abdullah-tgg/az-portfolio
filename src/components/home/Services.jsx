@@ -10,9 +10,9 @@ import MobileImg from '../../assets/images/services/3.png?w=900&format=webp';
 const SERVICES = [
     {
         number: '01',
-        title: 'Ebooks & Lead Magnets',
-        text: 'Lead-magnet ebooks, workbooks, checklists and interactive PDFs.',
-        tags: ['Lead magnets', 'Workbooks', 'Fillable PDFs'],
+        title: 'Design & Content',
+        text: 'Lead-magnet ebooks, workbooks and interactive PDFs, plus social media content and AI-generated copy and visuals.',
+        tags: ['Lead magnets', 'Social media', 'AI content'],
         to: '/ebooks-designing',
         image: EbooksImg,
     },

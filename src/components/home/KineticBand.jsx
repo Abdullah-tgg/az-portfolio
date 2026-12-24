@@ -3,7 +3,7 @@ import { gsap, useGSAP, prefersReducedMotion } from '../../motion/gsap';
 import useScrollSpeedLoops from '../../motion/useScrollSpeedLoops';
 
 const ROWS = [
-    ['Lead magnets', 'KDP covers', 'Workbooks', 'Planners', 'Interactive PDFs', 'Pitch decks'],
+    ['Lead magnets', 'KDP covers', 'Social media content', 'AI content', 'Workbooks', 'Pitch decks'],
     ['Web apps', 'iOS & Android', 'AI integration', 'FFmpeg', 'WebRTC', 'Brand collateral'],
 ];
 

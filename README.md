@@ -3,7 +3,7 @@
 Portfolio website for **Nexmax**, a small studio that ships polished design and
 software under one roof. We work across two crafts:
 
-- **Design** — lead-magnet ebooks, KDP book covers and brand collateral, by **Abeera Zafar**.
+- **Design and content**: lead-magnet ebooks, KDP book covers, social media and AI-generated content, by **Abeera Zafar**.
 - **Engineering**: web and mobile apps, AI integrations, FFmpeg and WebRTC, by **Abdullah**.
 
 A single-page React app with client-side routing, smooth scrolling and
@@ -221,5 +221,5 @@ The contact form's service, template and public key are in
 
 ## Credits
 
-- **Design** — all design work in this portfolio is by **Abeera Zafar** (Nexmax Lead Designer).
+- **Design**: all design work in this portfolio is by **Abeera Zafar** (Nexmax Designer & Content Creator).
 - **Engineering**: apps and the site itself are built by **Abdullah** (Nexmax Full-Stack Engineer).
