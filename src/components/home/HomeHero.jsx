@@ -70,13 +70,12 @@ const HomeHero = () => {
         <section className="home-hero" ref={root} id="top">
             <div className="container home-hero__inner">
                 <div className="home-hero__copy">
-                    <p className="eyebrow">Nexmax — design &amp; mobile studio</p>
+                    <p className="eyebrow">Design and app studio in Islamabad</p>
                     <RevealText as="h1" className="home-hero__title" immediate delay={0.15}>
                         One brand, <span className="serif">two crafts,</span> zero hand&#8209;offs.
                     </RevealText>
                     <p className="home-hero__subtitle">
-                        A small studio shipping polished design and software — lead-magnet ebooks,
-                        KDP book covers and production mobile apps.
+                        We design ebooks, lead magnets and KDP books, and we build iOS and Android apps.
                     </p>
                     <div className="home-hero__actions">
                         <Button to="/#contact">Start a project</Button>

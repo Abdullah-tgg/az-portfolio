@@ -40,7 +40,7 @@ const Blogs = () => {
 
     return (
         <>
-            <PageHero eyebrow="Blog" title="Notes & insights" subtitle="Writing on design, lead magnets and publishing, from our Medium." />
+            <PageHero eyebrow="Blog" title="From our blog" subtitle="Articles from our Medium, mostly about design and lead magnets." />
 
             <section className="section section--tight">
                 <div className="container">

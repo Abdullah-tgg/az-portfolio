@@ -1,5 +1,8 @@
 // Where each 3D object sits at each "station" along the home page scroll.
 //
+// Section text sits in the left column, so drifting objects on the left are
+// pushed mostly off screen (only their edges peek in).
+//
 // Station 0 (hero) mirrors the CSS collage: positions are in units of the hero
 // stage's width (u right, v up, from the stage centre), so the 3D objects land
 // exactly where the collage cards were. Later stations are in fractions of the
@@ -19,7 +22,7 @@ export const OBJECTS = [
         kind: 'card',
         image: 'exprealty-LeadMagnet.png',
         hero: { u: -0.24, v: 0.288, z: 0, width: 0.52, rot: [0, deg(6), deg(-7)] },
-        drift: { fx: -0.47, fy: 0.3, z: -3.5, scale: 0.6, rot: [deg(10), deg(25), deg(-12)] },
+        drift: { fx: -0.62, fy: 0.26, z: -3.5, scale: 0.6, rot: [deg(10), deg(25), deg(-12)] },
         float: { speed: 1.4, rotation: 0.25, intensity: 0.6 },
         depth: 1.2,
     },
@@ -37,7 +40,7 @@ export const OBJECTS = [
         kind: 'card',
         image: 'PlannersforBallpallayaUniversity-mockup.png',
         hero: { u: -0.19, v: -0.275, z: 0.25, width: 0.5, rot: [0, deg(10), deg(4)] },
-        drift: { fx: -0.45, fy: -0.38, z: -3, scale: 0.6, rot: [deg(12), deg(-20), deg(8)] },
+        drift: { fx: -0.6, fy: -0.4, z: -3, scale: 0.6, rot: [deg(12), deg(-20), deg(8)] },
         float: { speed: 1.6, rotation: 0.2, intensity: 0.7 },
         depth: 1.6,
     },

@@ -34,13 +34,13 @@ const AppCard = ({ app }) => {
 };
 
 const MobileApps = () => {
-    useDocumentMeta('Mobile Apps', 'Production iOS and Android apps built end to end by Nexmax — React Native, payments and store releases.');
+    useDocumentMeta('Mobile Apps', 'iOS and Android apps built by Nexmax with React Native, including payments and store releases.');
     return (
     <>
         <PageHero
-            eyebrow="Development · Mobile Apps"
+            eyebrow="Development"
             title="Mobile apps"
-            subtitle="Production iOS & Android apps built end to end by Nexmax — React Native, TypeScript, payments, store releases."
+            subtitle="iOS and Android apps we built with React Native and TypeScript, including payments and store releases."
             credit={{ image: abdullahImg, name: 'Built by Abdullah', role: 'Mobile Developer at Nexmax' }}
         />
         <section className="section section--tight">

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
 import { whenIdle } from '../../three/idle';
 import WorkMarquee from './WorkMarquee';
@@ -19,7 +20,10 @@ const BATCH = 3;
 // was a 60ms task that made the end of the intro stutter. The placeholder
 // keeps the page tall so nothing jumps while the rest arrive.
 const BelowTheFold = () => {
-    const [count, setCount] = useState(0);
+    // Arriving for a specific section (/#contact): render everything at once so
+    // the scroll target and everything above it are in place.
+    const { hash } = useLocation();
+    const [count, setCount] = useState(() => (hash ? SECTIONS.length : 0));
 
     useEffect(() => {
         if (count >= SECTIONS.length) return;

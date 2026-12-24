@@ -31,7 +31,7 @@ const WorkMarquee = () => {
     return (
         <section className="work-marquee" id="work" ref={root}>
             <div className="container">
-                <SectionHeading index="01" eyebrow="Recent work" title={<>Pages that sell, <span className="serif">screens that ship.</span></>} />
+                <SectionHeading eyebrow="Recent work" title="A few things we made recently" />
             </div>
             <div className="marquee">
                 {ROWS.map((row, r) => (
@@ -39,7 +39,7 @@ const WorkMarquee = () => {
                         <div className="marquee__track">
                             {[...row, ...row].map((image, i) => (
                                 <figure className="marquee__item" key={`${image.path}-${i}`} aria-hidden={i >= row.length}>
-                                    <img src={image.url} alt={i < row.length ? 'Recent Nexmax design project' : ''} loading="lazy" width="480" height="640" />
+                                    <img src={image.url} alt={i < row.length ? 'Recent Nexmax design project' : ''} loading="lazy" width="720" height="960" />
                                 </figure>
                             ))}
                         </div>

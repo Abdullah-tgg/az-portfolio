@@ -8,9 +8,10 @@ import {
     PerformanceMonitor,
     PresentationControls,
     RoundedBox,
+    useTexture,
 } from '@react-three/drei';
 import { easing } from 'maath';
-import { MathUtils } from 'three';
+import { MathUtils, SRGBColorSpace } from 'three';
 import { OBJECTS, CARD_ASPECT, PHONE } from './stations';
 import { createScrollLayout } from './scrollLayout';
 import Ring from './Ring';
@@ -20,17 +21,28 @@ import { resolveImage, resolveScreen } from '../assets/imageMap.js';
 
 // ---------- Objects ----------
 
-const Card = ({ url }) => (
+// Mockup photos on tilted cards: anisotropic filtering keeps them crisp at an angle.
+const sharpen = (texture) => {
+    texture.colorSpace = SRGBColorSpace;
+    texture.anisotropy = 16;
+};
+const useSharpTexture = (url) => useTexture(url, sharpen);
+
+const Card = ({ url }) => {
+    const texture = useSharpTexture(url);
+    return (
     <group>
         {/* A thin slab behind the image gives the card an edge when it tilts. */}
         <RoundedBox args={[1.03, CARD_ASPECT + 0.03, 0.035]} radius={0.03} smoothness={4} position-z={-0.022}>
             <meshStandardMaterial color="#202027" roughness={0.45} metalness={0.3} />
         </RoundedBox>
-        <Image url={url} scale={[1, CARD_ASPECT]} radius={0.04} transparent toneMapped={false} />
+        <Image texture={texture} scale={[1, CARD_ASPECT]} radius={0.04} transparent toneMapped={false} />
     </group>
-);
+    );
+};
 
 const Phone = ({ screenUrl }) => {
+    const screen = useSharpTexture(screenUrl);
     const grab = (cursor) => () => { document.body.style.cursor = cursor; };
     return (
         <PresentationControls
@@ -47,7 +59,7 @@ const Phone = ({ screenUrl }) => {
                     <meshStandardMaterial color="#17171c" metalness={0.85} roughness={0.28} />
                 </RoundedBox>
                 <Image
-                    url={screenUrl}
+                    texture={screen}
                     scale={[PHONE.screenWidth, PHONE.screenHeight]}
                     radius={0.1}
                     position-z={PHONE.depth / 2 + 0.002}
@@ -109,6 +121,25 @@ const Traveler = ({ object, layout, progressRef, ready, children }) => {
         easing.dampE(group.rotation, rot, 0.3, delta);
         easing.damp3(group.scale, [scale, scale, scale], ready ? 0.35 : 0.01, delta);
         group.visible = group.scale.x > 0.002;
+
+        // Once drifting behind the content, the objects fade into the background
+        // (dimmer, desaturated) so headings and text always read over them.
+        const backdrop = Math.min(t, 1);
+        if (backdrop !== group.userData.backdrop) {
+            group.userData.backdrop = backdrop;
+            const brightness = 1 - backdrop * 0.68;
+            group.traverse((child) => {
+                const material = child.material;
+                if (!material) return;
+                if ('grayscale' in material) {           // drei Image (photos, screen)
+                    material.color.setScalar(brightness);
+                    material.grayscale = backdrop * 0.5;
+                } else if (material.color) {             // slabs and phone body
+                    material.userData.baseColor ??= material.color.clone();
+                    material.color.copy(material.userData.baseColor).multiplyScalar(brightness);
+                }
+            });
+        }
     });
 
     return (
@@ -255,8 +286,10 @@ class SceneBoundary extends Component {
 
 const Stage = ({ onReady, onRingReady, onAppsReady, onError }) => {
     const [ready, setReady] = useState(false);
-    // 1.5x is visually indistinguishable here and draws ~27% fewer pixels than 1.75x.
-    const [dpr, setDpr] = useState(1.5);
+    // Native resolution on Retina screens (capped at 2x); PerformanceMonitor
+    // steps down only if the device can't keep up. A fixed 1.5x cap looked soft.
+    const maxDpr = Math.min(window.devicePixelRatio || 1, 2);
+    const [dpr, setDpr] = useState(maxDpr);
 
     const handleReady = useMemo(() => () => { setReady(true); onReady?.(); }, [onReady]);
 
@@ -273,7 +306,7 @@ const Stage = ({ onReady, onRingReady, onAppsReady, onError }) => {
                     gl.domElement.addEventListener('webglcontextlost', () => onError?.(new Error('WebGL context lost')));
                 }}
             >
-                <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(1.5)} flipflops={3} onFallback={() => setDpr(1)} />
+                <PerformanceMonitor onDecline={() => setDpr(Math.max(1, maxDpr * 0.75))} onIncline={() => setDpr(maxDpr)} flipflops={3} onFallback={() => setDpr(Math.max(1, maxDpr * 0.75))} />
                 <Suspense fallback={null}>
                     <Lighting />
                     <Scene ready={ready} onRingReady={onRingReady} onAppsReady={onAppsReady} />

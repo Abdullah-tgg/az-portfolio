@@ -8,7 +8,7 @@ const DEFAULT_DESCRIPTION =
 // tags in index.html stay as the defaults for crawlers that don't run JS.
 export default function useDocumentMeta(title, description = DEFAULT_DESCRIPTION) {
     useEffect(() => {
-        document.title = title ? `${title} — ${SITE}` : `${SITE} — Design & Mobile Development`;
+        document.title = title ? `${title} | ${SITE}` : `${SITE} | Design and Mobile Development`;
         document.querySelector('meta[name="description"]')?.setAttribute('content', description);
     }, [title, description]);
 }

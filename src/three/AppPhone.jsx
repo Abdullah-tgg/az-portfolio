@@ -29,7 +29,7 @@ const AppPhone = ({ onReady }) => {
     useEffect(() => {
         [...textures, mark].forEach((texture) => {
             texture.colorSpace = SRGBColorSpace;
-            texture.anisotropy = 8;
+            texture.anisotropy = 16;
         });
         // Upload one screen per frame ahead of time, not all of them the
         // moment the section scrolls into view.

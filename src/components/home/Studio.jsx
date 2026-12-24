@@ -23,15 +23,13 @@ const Studio = () => (
         <div className="container studio__inner">
             <div className="studio__copy">
                 <SectionHeading
-                    index="05"
-                    eyebrow="The studio"
-                    title={<>Small on purpose, <span className="serif">hands-on</span> by design.</>}
+                    eyebrow="About us"
+                    title="Who we are"
                 />
                 <p className="studio__text reveal">
-                    Nexmax is a small, hands-on studio that ships polished design and software.
-                    We help founders, publishers and small teams turn rough ideas into things
-                    people actually use — from lead-magnet ebooks and KDP book covers to
-                    production mobile apps on iOS and Android.
+                    Nexmax is a two-person studio: Abeera does the design and Abdullah builds the
+                    apps. We work with founders, publishers and small teams on lead-magnet ebooks,
+                    KDP book covers and mobile apps for iOS and Android.
                 </p>
                 <div className="reveal">
                     <Button to="/DetailedAbout" variant="ghost">More about us</Button>

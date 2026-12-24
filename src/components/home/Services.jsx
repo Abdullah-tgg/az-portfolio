@@ -11,7 +11,7 @@ const SERVICES = [
     {
         number: '01',
         title: 'Ebooks & Lead Magnets',
-        text: 'Lead-magnet ebooks, workbooks, checklists and interactive PDFs that turn readers into leads.',
+        text: 'Lead-magnet ebooks, workbooks, checklists and interactive PDFs.',
         tags: ['Lead magnets', 'Workbooks', 'Fillable PDFs'],
         to: '/ebooks-designing',
         image: EbooksImg,
@@ -19,7 +19,7 @@ const SERVICES = [
     {
         number: '02',
         title: 'KDP Books',
-        text: 'Kindle and print covers and interiors built for shelf appeal and click-through.',
+        text: 'Kindle and paperback covers and interiors for Amazon KDP.',
         tags: ['Kindle', 'Paperback', 'Covers & interiors'],
         to: '/kdp-designs',
         image: KdpImg,
@@ -27,7 +27,7 @@ const SERVICES = [
     {
         number: '03',
         title: 'Mobile Apps',
-        text: 'Production iOS and Android apps, end to end — React Native, backend, payments and store releases.',
+        text: 'iOS and Android apps built with React Native, including the backend, payments and store releases.',
         tags: ['React Native', 'iOS & Android', 'Store releases'],
         to: '/mobile-apps',
         image: MobileImg,
@@ -61,10 +61,9 @@ const Services = () => (
     <section className="section services" id="services">
         <div className="container">
             <SectionHeading
-                index="02"
-                eyebrow="What we do"
-                title={<>Two crafts, <span className="serif">one roof.</span></>}
-                intro="Design and development under one brand — when a project needs both pages and screens, you talk to the same people through the whole thing."
+                eyebrow="Services"
+                title="What we do"
+                intro="Design and app development. If your project needs both, you work with the same two people from start to finish."
             />
             <div className="services__grid reveal-stagger reveal">
                 {/* The wrapper takes the scroll reveal; the card inside takes the tilt. */}

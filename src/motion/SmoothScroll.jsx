@@ -41,6 +41,8 @@ const ScrollSync = () => {
         // The target may live in a lazily loaded page: retry for a moment.
         let tries = 0;
         let frame;
+        let realign;
+        let stopRealign;
         const seek = () => {
             const target = document.getElementById(decodeURIComponent(hash.slice(1)));
             if (target) {
@@ -49,12 +51,24 @@ const ScrollSync = () => {
                 lenis.resize();
                 frame = requestAnimationFrame(() =>
                     lenis.scrollTo(target, { offset: HEADER_OFFSET, duration: 1.2, force: true }));
+                // Content above may still change height for a moment (sections
+                // mounting, the 3D ring taking over); follow the target if it moves.
+                realign = new ResizeObserver(() => {
+                    lenis.resize();
+                    lenis.scrollTo(target, { offset: HEADER_OFFSET, duration: 0.6, force: true });
+                });
+                realign.observe(document.body);
+                stopRealign = setTimeout(() => realign.disconnect(), 2500);
             } else if (tries++ < 180) {
                 frame = requestAnimationFrame(seek);
             }
         };
         seek();
-        return () => cancelAnimationFrame(frame);
+        return () => {
+            cancelAnimationFrame(frame);
+            realign?.disconnect();
+            clearTimeout(stopRealign);
+        };
     }, [lenis, pathname, hash]);
 
     // Page height changes as images and lazy routes load; keep every

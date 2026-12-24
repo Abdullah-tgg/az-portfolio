@@ -52,10 +52,9 @@ const AppsShowcase = () => {
         <section className="apps-showcase-wrap" id="apps">
             <div className="container">
                 <SectionHeading
-                    index="04"
                     eyebrow="App development"
-                    title={<>Apps people keep on their <span className="serif">home screen.</span></>}
-                    intro="Production iOS and Android apps, built end to end — scroll through a few we've shipped."
+                    title="Apps we've built"
+                    intro="Five apps for iOS and Android. Keep scrolling to go through them."
                 />
             </div>
 

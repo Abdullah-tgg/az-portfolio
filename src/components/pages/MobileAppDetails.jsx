@@ -18,7 +18,7 @@ const STORE_LABELS = {
 const MobileAppDetails = () => {
     const { id } = useParams();
     const app = apps.find((a) => a.id === id);
-    useDocumentMeta(app ? `${app.title} — Mobile app` : 'App not found', app?.description);
+    useDocumentMeta(app ? `${app.title}, mobile app` : 'App not found', app?.description);
 
     if (!app) {
         return (

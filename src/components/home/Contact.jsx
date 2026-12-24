@@ -69,10 +69,9 @@ const Contact = () => {
             <div className="container contact__inner">
                 <div className="contact__intro">
                     <SectionHeading
-                        index="07"
                         eyebrow="Contact"
-                        title={<>Let&apos;s make something <span className="serif">worth opening.</span></>}
-                        intro="Tell us about the book, the app or the idea. We usually reply within a day."
+                        title="Tell us about your project"
+                        intro="A book, an app or just an idea. We usually reply within a day."
                     />
                     <a className="contact__whatsapp reveal" href="https://wa.link/jczjvd" target="_blank" rel="noopener noreferrer">
                         <FaWhatsapp aria-hidden="true" /> Prefer chat? Message us on WhatsApp
@@ -112,7 +111,7 @@ const Contact = () => {
                             {status === 'sent' && (
                                 <motion.p key="sent" className="form-status form-status--ok" role="status"
                                     initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-                                    <FaCheck aria-hidden="true" /> Message sent — we&apos;ll get back to you soon.
+                                    <FaCheck aria-hidden="true" /> Message sent. We&apos;ll get back to you soon.
                                 </motion.p>
                             )}
                             {status === 'error' && (

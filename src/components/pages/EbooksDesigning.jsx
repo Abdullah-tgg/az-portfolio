@@ -7,7 +7,7 @@ const EbooksDesigning = () => {
     return (
     <DesignGallery
         hero={{
-            eyebrow: 'Design · Ebooks & Lead Magnets',
+            eyebrow: 'Design',
             title: 'Ebooks & lead magnets',
             subtitle: 'Ebooks, print books, book covers, Kindle books, KDP books, flyers and brochures crafted to convert.',
         }}

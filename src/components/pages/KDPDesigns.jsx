@@ -7,9 +7,9 @@ const KDPDesigns = () => {
     return (
     <DesignGallery
         hero={{
-            eyebrow: 'Design · Amazon KDP',
+            eyebrow: 'Design',
             title: 'KDP book covers',
-            subtitle: 'Kindle and print book covers built for shelf appeal and click-through.',
+            subtitle: 'Kindle and paperback covers for Amazon KDP.',
         }}
         items={kdpBooks}
     />

@@ -10,14 +10,14 @@ const PEOPLE = [
         name: 'Abeera Zafar',
         role: 'Lead Designer',
         image: abeeraImg,
-        bio: 'Abeera is a content designer specialising in marketing collateral — ebooks, workbooks, lead magnets, KDP book covers, fillable PDFs, flyers and brochures. She has shipped 200+ lead magnets for 50+ businesses and treats every page as a conversion surface.',
+        bio: 'Abeera is a content designer who specialises in marketing material: ebooks, workbooks, lead magnets, KDP book covers, fillable PDFs, flyers and brochures. She has designed more than 200 lead magnets for over 50 businesses.',
         skills: ['Lead-magnet ebook design', 'KDP & Kindle book covers', 'Workbooks, checklists, interactive PDFs', 'Flyers, brochures, social-media templates'],
     },
     {
         name: 'Abdullah',
         role: 'Mobile Developer',
         image: abdullahImg,
-        bio: 'Abdullah builds production mobile apps end to end — React Native on iOS and Android, with the backend, payments and store-submission work included. Recent shipped work includes Nsuna and Souqna, plus in-progress builds for Pizzeria Limone, Betsie and GymProJa.',
+        bio: 'Abdullah builds mobile apps from start to finish with React Native for iOS and Android, including the backend, payments and app store submission. Nsuna and Souqna are live, and Pizzeria Limone, Betsie and GymProJa are in progress.',
         skills: ['React Native (iOS & Android)', 'TypeScript, Node.js, Firebase', 'Stripe & in-app payments', 'App Store & Play Store releases'],
     },
 ];
@@ -41,8 +41,8 @@ const DetailedAbout = () => {
                     and <strong>mobile development</strong> (production iOS and Android apps).
                 </p>
                 <p>
-                    One brand, two crafts, zero hand-offs — when a project needs both screens and pages,
-                    you talk to the same people through the whole thing.
+                    One brand, two crafts, zero hand-offs. If a project needs both an app and pages,
+                    you talk to the same two people the whole way through.
                 </p>
             </div>
         </section>
@@ -71,7 +71,7 @@ const DetailedAbout = () => {
 
         <section className="section section--tight">
             <div className="container cta-band reveal">
-                <p className="cta-band__title">Have a project <span className="serif">in mind?</span></p>
+                <p className="cta-band__title">Have a project in mind?</p>
                 <Button to="/#contact">Let&apos;s chat</Button>
             </div>
         </section>

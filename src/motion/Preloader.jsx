@@ -4,7 +4,7 @@ import { finishPreloader, revealHero, shouldShowPreloader } from './boot';
 import { whenIdle } from '../three/idle';
 
 // A short intro: the wordmark and a 0 -> 100 counter, then the panel wipes up.
-// Shown once per session (see boot.js for when it's skipped). While it runs,
+// Shown on every page load (see boot.js for when it's skipped). While it runs,
 // the heavy parts of the page wait (boot.js), so the animation stays smooth.
 const Preloader = () => {
     const [show, setShow] = useState(shouldShowPreloader);

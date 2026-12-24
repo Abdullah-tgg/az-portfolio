@@ -45,10 +45,9 @@ const RingShowcase = () => {
         <section className="section ring" id="showcase">
             <div className="container">
                 <SectionHeading
-                    index="03"
-                    eyebrow="Design showcase"
-                    title={<>Every page, <span className="serif">designed to convert.</span></>}
-                    intro="Lead magnets, workbooks, planners and KDP books — browse the collection and open any project."
+                    eyebrow="Design work"
+                    title="Ebooks and KDP books we've designed"
+                    intro="Drag the ring or use the arrows, and click a cover to see the full project."
                 />
             </div>
 

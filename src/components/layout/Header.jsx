@@ -136,7 +136,7 @@ const Header = () => {
                         </li>
                     ))}
                 </ul>
-                <p className="mobile-menu__foot">Islamabad, Pakistan · Design &amp; Mobile Development</p>
+                <p className="mobile-menu__foot">Islamabad, Pakistan</p>
             </nav>
         </header>
     );

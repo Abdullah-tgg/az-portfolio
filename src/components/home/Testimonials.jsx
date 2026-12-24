@@ -51,9 +51,8 @@ const Testimonials = () => {
         <section className="section testimonials" id="testimonials">
             <div className="container testimonials__head">
                 <SectionHeading
-                    index="06"
-                    eyebrow="Kind words"
-                    title={<>What our clients <span className="serif">say.</span></>}
+                    eyebrow="Reviews"
+                    title="What our clients say"
                 />
                 <div className="testimonials__controls">
                     <button type="button" className="icon-btn icon-btn--lg" onClick={() => scrollByCard(-1)} aria-label="Previous reviews">

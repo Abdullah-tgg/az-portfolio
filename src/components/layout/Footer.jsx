@@ -17,7 +17,7 @@ const Footer = () => {
         <div className="container">
             <div className="site-footer__cta">
                 <RevealText as="h2" className="site-footer__headline">
-                    Have a book or an app <span className="serif">in mind?</span>
+                    Have a book or an app in mind?
                 </RevealText>
                 <Button to="/#contact">Let&apos;s talk</Button>
             </div>
@@ -25,7 +25,7 @@ const Footer = () => {
             <div className="site-footer__grid">
                 <div>
                     <p className="site-footer__label">Studio</p>
-                    <p>A small studio shipping polished design and software — ebooks, book covers and mobile apps.</p>
+                    <p>A small design and app studio. Ebooks, book covers and mobile apps.</p>
                 </div>
                 <div>
                     <p className="site-footer__label">Location</p>
@@ -56,7 +56,7 @@ const Footer = () => {
             </div>
 
             <div className="site-footer__bottom">
-                <p>&copy; {new Date().getFullYear()} Nexmax · Design &amp; Mobile Development</p>
+                <p>&copy; {new Date().getFullYear()} Nexmax</p>
                 <a href="#top" className="site-footer__top" onClick={(event) => {
                     event.preventDefault();
                     if (lenis) lenis.scrollTo(0, { duration: 1.6 });

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { Image } from '@react-three/drei';
-import { MeshStandardMaterial } from 'three';
+import { Image, useTexture } from '@react-three/drei';
+import { MeshStandardMaterial, SRGBColorSpace } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { easing } from 'maath';
 import { SHOWCASE } from '../assets/data/showcase.js';
@@ -15,14 +15,22 @@ const RADIUS = (COUNT * 1.14) / (Math.PI * 2); // cards 1 wide with a 14% gap
 
 const setCursor = (value) => { document.body.style.cursor = value; };
 
+const sharpen = (texture) => {
+    texture.colorSpace = SRGBColorSpace;
+    texture.anisotropy = 16;
+};
+
 // One cover on the ring: the mockup photo on a thin dark slab. All 30 slabs
 // share one geometry and material (building 30 rounded boxes at once caused
 // a visible hitch).
-const Cover = ({ index, url, register, hoveredRef, slab }) => (
+const Cover = ({ index, url, register, hoveredRef, slab }) => {
+    // Covers turn away from the viewer: anisotropic filtering keeps them crisp at an angle.
+    const texture = useTexture(url, sharpen);
+    return (
     <group ref={(node) => register(index, node)}>
         <mesh geometry={slab.geometry} material={slab.material} position-z={-0.022} />
         <Image
-            url={url}
+            texture={texture}
             scale={[1, CARD_ASPECT]}
             radius={0.04}
             transparent
@@ -35,7 +43,8 @@ const Cover = ({ index, url, register, hoveredRef, slab }) => (
             }}
         />
     </group>
-);
+    );
+};
 
 // All 30 ebook + KDP designs on a ring that lives over the showcase section.
 // Scrolling past the section turns it half a revolution; dragging and the
@@ -132,7 +141,7 @@ const Ring = ({ onReady }) => {
                 <Cover
                     key={item.key}
                     index={i}
-                    url={resolveImage(item.images[0], 'small')}
+                    url={resolveImage(item.images[0], 'thumb')}
                     register={register}
                     hoveredRef={hovered}
                     slab={slab}

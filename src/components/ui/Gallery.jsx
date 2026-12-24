@@ -45,7 +45,7 @@ const Gallery = ({ images, alt, autoPlay = 0, className = '', size = [1600, 1200
                     <motion.img
                         key={index}
                         src={images[index]}
-                        alt={`${alt} — image ${index + 1} of ${count}`}
+                        alt={`${alt}, image ${index + 1} of ${count}`}
                         className="gallery__image"
                         width={size[0]}
                         height={size[1]}
