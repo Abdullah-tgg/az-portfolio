@@ -1,6 +1,6 @@
 import { useRef } from 'react';
-import { useLenis } from 'lenis/react';
 import { gsap, useGSAP, prefersReducedMotion } from '../../motion/gsap';
+import useScrollSpeedLoops from '../../motion/useScrollSpeedLoops';
 
 const ROWS = [
     ['Lead magnets', 'KDP covers', 'Workbooks', 'Planners', 'Interactive PDFs', 'Pitch decks'],
@@ -13,7 +13,6 @@ const KineticBand = () => {
     const root = useRef(null);
     const loops = useRef([]);
     const skew = useRef(null);
-    const direction = useRef(1);
 
     useGSAP(() => {
         if (prefersReducedMotion()) return;
@@ -25,12 +24,10 @@ const KineticBand = () => {
         skew.current = gsap.quickTo(root.current.querySelectorAll('.kinetic__row'), 'skewX', { duration: 0.5, ease: 'power3' });
     }, { scope: root });
 
-    useLenis(({ velocity }) => {
-        if (!loops.current.length) return;
-        if (velocity !== 0) direction.current = velocity > 0 ? 1 : -1;
-        const speed = direction.current * (1 + Math.min(Math.abs(velocity) * 0.3, 8));
-        loops.current.forEach((loop) => gsap.to(loop, { timeScale: speed, duration: 0.4, overwrite: true }));
-        skew.current?.(Math.max(Math.min(-velocity * 0.4, 12), -12));
+    useScrollSpeedLoops(root, loops, {
+        gain: 0.3,
+        max: 8,
+        onVelocity: (velocity) => skew.current?.(Math.max(Math.min(-velocity * 0.4, 12), -12)),
     });
 
     return (

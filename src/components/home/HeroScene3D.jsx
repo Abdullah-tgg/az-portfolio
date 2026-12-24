@@ -1,19 +1,13 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { canUse3D } from '../../three/capability';
+import { usePreloaded } from '../../motion/boot';
+import { whenIdle } from '../../three/idle';
 
 // three.js + R3F are ~250 KB gzipped: load them in their own chunk, and only
 // once the page is idle, so the HTML hero is never waiting on WebGL.
 const Stage = lazy(() => import('../../three/Stage'));
 
-const whenIdle = (callback) => {
-    if ('requestIdleCallback' in window) {
-        const id = requestIdleCallback(callback, { timeout: 2500 });
-        return () => cancelIdleCallback(id);
-    }
-    const id = setTimeout(callback, 600);
-    return () => clearTimeout(id);
-};
 
 // Mounts the fixed WebGL layer on the home page when the device can take it.
 // Until it's ready (and whenever it can't run) the CSS collage in HomeHero is
@@ -22,11 +16,14 @@ const HeroScene3D = () => {
     const [eligible] = useState(canUse3D);
     const [load, setLoad] = useState(false);
     const [failed, setFailed] = useState(false);
+    const preloaded = usePreloaded();
 
+    // After the intro (if any), once the browser is idle: parsing three.js and
+    // compiling shaders mid-intro made the intro stutter.
     useEffect(() => {
-        if (!eligible) return;
+        if (!eligible || !preloaded) return;
         return whenIdle(() => setLoad(true));
-    }, [eligible]);
+    }, [eligible, preloaded]);
 
     useEffect(() => () => document.documentElement.classList.remove('has-3d', 'has-3d-ring', 'has-3d-apps'), []);
 

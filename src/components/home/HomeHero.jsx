@@ -1,5 +1,6 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { gsap, useGSAP, hasFinePointer, prefersReducedMotion } from '../../motion/gsap';
+import { useHeroRevealed } from '../../motion/boot';
 import RevealText from '../../motion/RevealText';
 import Button from '../ui/Button';
 import cardA from '../../assets/images/design/exprealty-LeadMagnet.png?w=800&format=webp&quality=78';
@@ -19,13 +20,18 @@ const CARDS = [
 
 const HomeHero = () => {
     const root = useRef(null);
+    const entrance = useRef(null);
+    const revealed = useHeroRevealed();
+    const revealedRef = useRef(revealed);
 
     useGSAP(() => {
         if (prefersReducedMotion()) return;
 
-        // Entrance: cards rise in one after another.
-        gsap.from('.hero-card, .hero-phone', {
+        // Entrance: cards rise in one after another. Set up now (hidden under
+        // the intro), played when the intro starts leaving.
+        entrance.current = gsap.from('.hero-card, .hero-phone', {
             y: 120, opacity: 0, rotate: 0, duration: 1.4, ease: 'expo.out', stagger: 0.08, delay: 0.25,
+            paused: !revealedRef.current,
         });
 
         // Scroll away: cards scatter and the copy lifts, scrubbed to the scroll bar.
@@ -54,6 +60,11 @@ const HomeHero = () => {
             return () => window.removeEventListener('pointermove', onMove);
         }
     }, { scope: root });
+
+    useEffect(() => {
+        revealedRef.current = revealed;
+        if (revealed) entrance.current?.play();
+    }, [revealed]);
 
     return (
         <section className="home-hero" ref={root} id="top">

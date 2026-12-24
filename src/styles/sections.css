@@ -177,6 +177,12 @@
         pointer-events: none;
         transition: opacity 0.8s var(--ease-out);
     }
+
+    /* Hidden collage: stop its idle bobbing too. */
+    .has-3d .hero-card img,
+    .has-3d .hero-phone .phone-frame {
+        animation: none;
+    }
 }
 
 @media (max-width: 899px) {
@@ -984,8 +990,7 @@
     padding: clamp(1.5rem, 3vw, 2.5rem);
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
-    background: rgba(20, 20, 24, 0.7);
-    backdrop-filter: blur(12px);
+    background: var(--bg-raised);
 }
 
 .contact__submit {

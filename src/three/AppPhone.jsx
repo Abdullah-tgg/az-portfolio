@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import { Float, Image, RoundedBox, useTexture } from '@react-three/drei';
 import { easing } from 'maath';
 import { SRGBColorSpace } from 'three';
@@ -23,16 +23,23 @@ const AppPhone = ({ onReady }) => {
     const shown = useRef(-1);
     const textures = useTexture(APP_SHOWCASE.map((app) => app.screenUrl));
     const mark = useTexture(markUrl);
+    const gl = useThree((state) => state.gl);
+    const uploadQueue = useRef([]);
 
     useEffect(() => {
         [...textures, mark].forEach((texture) => {
             texture.colorSpace = SRGBColorSpace;
             texture.anisotropy = 8;
         });
+        // Upload one screen per frame ahead of time, not all of them the
+        // moment the section scrolls into view.
+        uploadQueue.current = [...textures, mark];
         onReady?.();
     }, [textures, mark, onReady]);
 
     useFrame((state, delta) => {
+        if (uploadQueue.current.length) gl.initTexture(uploadQueue.current.shift());
+
         const phone = group.current;
         const section = document.querySelector('.apps-showcase');
         const stage = document.querySelector('.apps-showcase__stage');

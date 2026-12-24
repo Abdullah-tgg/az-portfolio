@@ -1,6 +1,8 @@
-import { useEffect, useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
-import { Image, RoundedBox } from '@react-three/drei';
+import { useEffect, useMemo, useRef } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
+import { Image } from '@react-three/drei';
+import { MeshStandardMaterial } from 'three';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { easing } from 'maath';
 import { SHOWCASE } from '../assets/data/showcase.js';
 import { resolveImage } from '../assets/imageMap.js';
@@ -13,12 +15,12 @@ const RADIUS = (COUNT * 1.14) / (Math.PI * 2); // cards 1 wide with a 14% gap
 
 const setCursor = (value) => { document.body.style.cursor = value; };
 
-// One cover on the ring: the mockup photo on a thin dark slab.
-const Cover = ({ index, url, register, hoveredRef }) => (
+// One cover on the ring: the mockup photo on a thin dark slab. All 30 slabs
+// share one geometry and material (building 30 rounded boxes at once caused
+// a visible hitch).
+const Cover = ({ index, url, register, hoveredRef, slab }) => (
     <group ref={(node) => register(index, node)}>
-        <RoundedBox args={[1.03, CARD_ASPECT + 0.03, 0.035]} radius={0.03} smoothness={3} position-z={-0.022}>
-            <meshStandardMaterial color="#1d1d24" roughness={0.5} metalness={0.3} />
-        </RoundedBox>
+        <mesh geometry={slab.geometry} material={slab.material} position-z={-0.022} />
         <Image
             url={url}
             scale={[1, CARD_ASPECT]}
@@ -44,15 +46,33 @@ const Ring = ({ onReady }) => {
     const covers = useRef([]);
     const hovered = useRef(-1);
     const userAngle = useRef({ value: 0 });
+    const uploadQueue = useRef(null);
+    const gl = useThree((state) => state.gl);
+
+    const slab = useMemo(() => ({
+        geometry: new RoundedBoxGeometry(1.03, CARD_ASPECT + 0.03, 0.035, 2, 0.03),
+        material: new MeshStandardMaterial({ color: '#1d1d24', roughness: 0.5, metalness: 0.3 }),
+    }), []);
+    useEffect(() => () => { slab.geometry.dispose(); slab.material.dispose(); }, [slab]);
 
     const register = (index, node) => { covers.current[index] = node; };
 
     useEffect(() => { onReady?.(); }, [onReady]);
 
+    // Send the cover textures to the GPU one per frame while the ring is still
+    // off screen, instead of all 30 in the frame it first appears.
+    useEffect(() => {
+        uploadQueue.current = covers.current
+            .map((cover) => cover?.children[1]?.material?.map)
+            .filter(Boolean);
+    }, []);
+
     // Arrow buttons: turn exactly one cover.
     useEffect(() => ringEvents.on('step', (direction) => { ringInput.target -= direction * STEP; }), []);
 
     useFrame((state, delta) => {
+        if (uploadQueue.current?.length) gl.initTexture(uploadQueue.current.shift());
+
         const ring = group.current;
         const stage = document.querySelector('.ring__stage');
         if (!ring || !stage) return;
@@ -112,9 +132,10 @@ const Ring = ({ onReady }) => {
                 <Cover
                     key={item.key}
                     index={i}
-                    url={resolveImage(item.images[0], 'thumb')}
+                    url={resolveImage(item.images[0], 'small')}
                     register={register}
                     hoveredRef={hovered}
+                    slab={slab}
                 />
             ))}
         </group>

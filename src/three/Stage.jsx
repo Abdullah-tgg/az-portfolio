@@ -14,6 +14,7 @@ import { MathUtils } from 'three';
 import { OBJECTS, CARD_ASPECT, PHONE } from './stations';
 import { createScrollLayout } from './scrollLayout';
 import Ring from './Ring';
+import { whenIdle } from './idle';
 import AppPhone from './AppPhone';
 import { resolveImage, resolveScreen } from '../assets/imageMap.js';
 
@@ -153,10 +154,21 @@ const Scene = ({ ready, onRingReady, onAppsReady }) => {
         };
     }, [scroll]);
 
-    // The ring (30 textures) and the app phone (5 screens) load only as the
-    // visitor approaches them.
+    // The ring (30 textures) and the app phone (5 screens) are prepared in idle
+    // time once the hero is up, so the work is done before the visitor scrolls
+    // to them (doing it on approach caused a hitch mid-scroll). Approaching
+    // them early still mounts them straight away.
     const [ringMounted, setRingMounted] = useState(false);
     const [appsMounted, setAppsMounted] = useState(false);
+    useEffect(() => {
+        if (!ready) return;
+        let cancelNext = () => {};
+        const cancel = whenIdle(() => {
+            setRingMounted(true);
+            cancelNext = whenIdle(() => setAppsMounted(true), 4000);
+        }, 4000);
+        return () => { cancel(); cancelNext(); };
+    }, [ready]);
 
     // Rendering stops while nothing 3D is on screen (hero objects gone, ring
     // out of view); scrolling back to either restarts it.
@@ -243,7 +255,8 @@ class SceneBoundary extends Component {
 
 const Stage = ({ onReady, onRingReady, onAppsReady, onError }) => {
     const [ready, setReady] = useState(false);
-    const [dpr, setDpr] = useState(1.75);
+    // 1.5x is visually indistinguishable here and draws ~27% fewer pixels than 1.75x.
+    const [dpr, setDpr] = useState(1.5);
 
     const handleReady = useMemo(() => () => { setReady(true); onReady?.(); }, [onReady]);
 
@@ -260,7 +273,7 @@ const Stage = ({ onReady, onRingReady, onAppsReady, onError }) => {
                     gl.domElement.addEventListener('webglcontextlost', () => onError?.(new Error('WebGL context lost')));
                 }}
             >
-                <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(1.75)} flipflops={3} onFallback={() => setDpr(1)} />
+                <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(1.5)} flipflops={3} onFallback={() => setDpr(1)} />
                 <Suspense fallback={null}>
                     <Lighting />
                     <Scene ready={ready} onRingReady={onRingReady} onAppsReady={onAppsReady} />

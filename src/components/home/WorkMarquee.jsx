@@ -1,6 +1,6 @@
 import { useRef } from 'react';
-import { useLenis } from 'lenis/react';
 import { gsap, useGSAP, prefersReducedMotion } from '../../motion/gsap';
+import useScrollSpeedLoops from '../../motion/useScrollSpeedLoops';
 import { imagesInFolder } from '../../assets/imageMap.js';
 import SectionHeading from '../ui/SectionHeading';
 
@@ -12,7 +12,6 @@ const ROWS = [recents.slice(0, half), recents.slice(half)];
 const WorkMarquee = () => {
     const root = useRef(null);
     const loops = useRef([]);
-    const direction = useRef(1);
 
     useGSAP(() => {
         if (prefersReducedMotion()) return;
@@ -25,12 +24,7 @@ const WorkMarquee = () => {
     }, { scope: root });
 
     // Scrolling speeds the rows up, and scrolling back up reverses them.
-    useLenis(({ velocity }) => {
-        if (!loops.current.length) return;
-        if (velocity !== 0) direction.current = velocity > 0 ? 1 : -1;
-        const speed = direction.current * (1 + Math.min(Math.abs(velocity) * 0.25, 6));
-        loops.current.forEach((loop) => gsap.to(loop, { timeScale: speed, duration: 0.4, overwrite: true }));
-    });
+    useScrollSpeedLoops(root, loops, { gain: 0.25, max: 6 });
 
     if (recents.length === 0) return null;
 

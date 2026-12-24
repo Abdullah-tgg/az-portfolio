@@ -35,6 +35,14 @@ const screenModules = import.meta.glob(['./images/apps/*/*.png', '!**/*Thumbnail
   query: '?screen=iphone&w=720&format=webp&quality=82',
 });
 
+// The 3D showcase ring draws 30 covers as GPU textures: 480px keeps the
+// upload light.
+const designSmallModules = import.meta.glob('./images/design/*.{png,jpg,jpeg}', {
+  eager: true,
+  import: 'default',
+  query: '?w=480&h=480&fit=inside&withoutEnlargement&format=webp&quality=78',
+});
+
 // The recent-work marquee shows ~260px tiles: a lighter 480px version.
 const recentsSmallModules = import.meta.glob('./images/recents/*.{png,jpg,jpeg}', {
   eager: true,
@@ -50,17 +58,18 @@ const byFilename = (modules) =>
 const fullMap = byFilename(fullModules);
 const thumbMap = byFilename(thumbModules);
 const screenMap = byFilename(screenModules);
+const smallMap = byFilename(designSmallModules);
 
 /**
  * Returns the optimized URL for an image path from the JSON data.
  * @param {string} path  Any path ending in the image's filename.
- * @param {'full'|'thumb'} [size='full']
+ * @param {'full'|'thumb'|'small'} [size='full']  'small' (480px) exists for design images
  */
 export function resolveImage(path, size = 'full') {
   if (!path) return path;
   const filename = String(path).split('/').pop();
-  const map = size === 'thumb' ? thumbMap : fullMap;
-  return map[filename] ?? fullMap[filename] ?? path;
+  const map = size === 'small' ? smallMap : size === 'thumb' ? thumbMap : fullMap;
+  return map[filename] ?? thumbMap[filename] ?? fullMap[filename] ?? path;
 }
 
 /**

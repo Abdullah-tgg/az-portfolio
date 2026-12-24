@@ -207,10 +207,10 @@
     border-bottom: 1px solid transparent;
 }
 
+/* Solid-ish rather than backdrop-blurred: a blur over a moving page (and the
+   3D canvas) has to be recomputed on every scroll frame. */
 .site-header.is-scrolled {
-    background: rgba(14, 14, 16, 0.72);
-    backdrop-filter: blur(16px) saturate(1.4);
-    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    background: rgba(14, 14, 16, 0.92);
     border-bottom-color: var(--line);
 }
 
