@@ -10,6 +10,7 @@ const FEATURED_SCREEN = {
     'pizzeria-limone': 'p2.png',
     betsie: 'b2.png',
     gymproja: 'g2.png',
+    'sav-e': 'sv-vlogs.png',
 };
 
 export const APP_SHOWCASE = apps.map((app) => ({

@@ -303,6 +303,70 @@
     }
 }
 
+/* All of an app's screens in a row (app detail page). */
+.screens {
+    margin-top: clamp(4rem, 3rem + 5vw, 8rem);
+}
+
+.screens__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.screens__count {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+}
+
+.screens__track {
+    display: flex;
+    gap: clamp(1rem, 2vw, 1.75rem);
+    margin: 0;
+    /* bottom padding leaves room for the staggered (lowered) phones: a scrolling row clips overflow */
+    padding: 1rem max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter))) 4.5rem;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    cursor: grab;
+}
+
+.screens__track::-webkit-scrollbar {
+    display: none;
+}
+
+.screens__track.is-dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    user-select: none;
+}
+
+.screens__track li {
+    flex: 0 0 clamp(190px, 21vw, 260px);
+    scroll-snap-align: start;
+}
+
+.screens__phone {
+    transition: translate 0.5s var(--ease-out);
+}
+
+.screens__track li:nth-child(even) .screens__phone {
+    transform: translateY(2.5rem); /* a gentle stagger, like phones laid out on a table */
+}
+
+/* Lift on hover via `translate`, so it adds to the stagger instead of replacing it. */
+.screens__track li:hover .screens__phone {
+    translate: 0 -0.75rem;
+}
+
+.screens__phone img {
+    pointer-events: none;
+}
+
 /* ---------- About ---------- */
 
 .about-intro {

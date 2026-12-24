@@ -85,11 +85,15 @@
     "thumbnail": "../../src/assets/images/apps/pizzeria/pizzeriaThumbnail.png",
     "images": [
       "../../src/assets/images/apps/pizzeria/p1.png",
+      "../../src/assets/images/apps/pizzeria/screens/pz-login.png",
       "../../src/assets/images/apps/pizzeria/p2.png",
       "../../src/assets/images/apps/pizzeria/p3.png",
       "../../src/assets/images/apps/pizzeria/p4.png",
+      "../../src/assets/images/apps/pizzeria/screens/pz-cart.png",
       "../../src/assets/images/apps/pizzeria/p5.png",
-      "../../src/assets/images/apps/pizzeria/p6.png"
+      "../../src/assets/images/apps/pizzeria/screens/pz-order.png",
+      "../../src/assets/images/apps/pizzeria/p6.png",
+      "../../src/assets/images/apps/pizzeria/screens/pz-profile.png"
     ]
   },
   {
@@ -123,9 +127,36 @@
     "images": [
       "../../src/assets/images/apps/gymproja/g1.png",
       "../../src/assets/images/apps/gymproja/g2.png",
+      "../../src/assets/images/apps/gymproja/screens/gy-chat.png",
+      "../../src/assets/images/apps/gymproja/screens/gy-feed.png",
       "../../src/assets/images/apps/gymproja/g3.png",
       "../../src/assets/images/apps/gymproja/g4.png",
-      "../../src/assets/images/apps/gymproja/g5.png"
+      "../../src/assets/images/apps/gymproja/g5.png",
+      "../../src/assets/images/apps/gymproja/screens/gy-settings.png"
+    ]
+  },
+  {
+    "id": "sav-e",
+    "title": "SAV-E",
+    "tagline": "Deals, giveaways and vlogs",
+    "description": "SAV-E is a community app built around deals. Members browse giveaways and promos, watch vlogs, save the deals they want to come back to, and manage their profile and notifications.",
+    "platforms": [
+      "iOS",
+      "Android"
+    ],
+    "stack": [
+      "React Native",
+      "TypeScript"
+    ],
+    "role": "Mobile developer",
+    "year": "2024",
+    "thumbnail": "../../src/assets/images/apps/save/screens/sv-vlogs.png",
+    "images": [
+      "../../src/assets/images/apps/save/screens/sv-vlogs.png",
+      "../../src/assets/images/apps/save/screens/sv-details.png",
+      "../../src/assets/images/apps/save/screens/sv-account.png",
+      "../../src/assets/images/apps/save/screens/sv-profile.png",
+      "../../src/assets/images/apps/save/screens/sv-login.png"
     ]
   }
 ]

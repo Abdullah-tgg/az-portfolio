@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
+import useDragScroll from '../../hooks/useDragScroll';
 import { FaArrowLeft, FaArrowRight, FaQuoteLeft } from 'react-icons/fa6';
 import SectionHeading from '../ui/SectionHeading';
 import testimonials from '../../assets/data/testimonials.json';
@@ -9,35 +10,7 @@ import testimonials from '../../assets/data/testimonials.json';
 const Testimonials = () => {
     const track = useRef(null);
     const bar = useRef(null);
-    const drag = useRef(null);
-
-    useEffect(() => {
-        const el = track.current;
-        const update = () => {
-            const max = el.scrollWidth - el.clientWidth;
-            bar.current?.style.setProperty('--progress', max > 0 ? el.scrollLeft / max : 0);
-        };
-        update();
-        el.addEventListener('scroll', update, { passive: true });
-        return () => el.removeEventListener('scroll', update);
-    }, []);
-
-    // Mouse drag-to-scroll (touch already scrolls natively). Snapping is paused
-    // while dragging so the row follows the pointer, then resumes.
-    const onPointerDown = (event) => {
-        if (event.pointerType !== 'mouse' || event.button !== 0) return;
-        drag.current = { x: event.clientX, left: track.current.scrollLeft };
-        track.current.classList.add('is-dragging');
-    };
-    const onPointerMove = (event) => {
-        if (!drag.current) return;
-        track.current.scrollLeft = drag.current.left - (event.clientX - drag.current.x);
-    };
-    const endDrag = () => {
-        if (!drag.current) return;
-        drag.current = null;
-        track.current.classList.remove('is-dragging');
-    };
+    const dragHandlers = useDragScroll(track, bar);
 
     const scrollByCard = (direction) => {
         const el = track.current;
@@ -70,10 +43,7 @@ const Testimonials = () => {
                 tabIndex={0}
                 aria-label="Client reviews"
                 data-cursor="Drag"
-                onPointerDown={onPointerDown}
-                onPointerMove={onPointerMove}
-                onPointerUp={endDrag}
-                onPointerLeave={endDrag}
+                {...dragHandlers}
             >
                 {testimonials.map((t) => (
                     <li className="review" key={`${t.name}-${t.review.slice(0, 16)}`}>
