@@ -4,6 +4,7 @@ import apps from './mobile-apps.json';
 import { resolveScreen } from '../imageMap.js';
 
 const FEATURED_SCREEN = {
+    'loadme-driver': 'ld1.png',
     nsuna: 'n2.png',
     souqna: 's3.png',
     'pizzeria-limone': 'p2.png',

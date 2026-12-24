@@ -54,7 +54,7 @@ const AppsShowcase = () => {
                 <SectionHeading
                     eyebrow="App development"
                     title="Apps we've built"
-                    intro="Five apps for iOS and Android. Keep scrolling to go through them."
+                    intro="Apps for iOS and Android, newest first. Keep scrolling to go through them."
                 />
             </div>
 

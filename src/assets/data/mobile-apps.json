@@ -1,5 +1,34 @@
 [
   {
+    "id": "loadme-driver",
+    "title": "LoadMe Driver",
+    "tagline": "Truck driver app for LoadmeBoard carriers",
+    "description": "LoadMe Driver is the app truck drivers use with carriers on LoadmeBoard. Drivers see the loads their carrier assigns, accept or decline offers, and work each trip step by step, from pickup to delivery. BOL and POD photos upload straight from the phone and wait offline until there's signal. While a load is moving, the driver's location is shared with the carrier and shipper, so nobody has to call to ask where the truck is.",
+    "platforms": [
+      "iOS",
+      "Android"
+    ],
+    "stack": [
+      "React Native",
+      "TypeScript",
+      "Redux Toolkit",
+      "Mapbox",
+      "Firebase",
+      "Background geolocation"
+    ],
+    "role": "Mobile developer",
+    "year": "2026",
+    "links": {
+      "appStore": "https://apps.apple.com/us/app/loadme-driver/id6790926313",
+      "playStore": "https://play.google.com/store/apps/details?id=com.loadmeboard.driver"
+    },
+    "thumbnail": "../../src/assets/images/apps/loadme/screens/ld1.png",
+    "images": [
+      "../../src/assets/images/apps/loadme/screens/ld1.png",
+      "../../src/assets/images/apps/loadme/screens/ld2.png"
+    ]
+  },
+  {
     "id": "nsuna",
     "title": "Nsuna",
     "tagline": "On-demand services marketplace",

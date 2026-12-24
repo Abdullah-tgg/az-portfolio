@@ -42,6 +42,14 @@ const recentsSmallModules = import.meta.glob('./images/recents/*.{png,jpg,jpeg}'
   query: '?w=720&h=960&fit=inside&withoutEnlargement&format=webp&quality=80',
 });
 
+// Apps whose screenshots are already flat screens (no mockup around them) keep
+// them in apps/<app>/screens/: resized only, no crop.
+const flatScreenModules = import.meta.glob('./images/apps/*/screens/*.png', {
+  eager: true,
+  import: 'default',
+  query: '?w=720&format=webp&quality=82',
+});
+
 const byFilename = (modules) =>
   Object.fromEntries(
     Object.entries(modules).map(([path, url]) => [path.split('/').pop(), url])
@@ -49,7 +57,7 @@ const byFilename = (modules) =>
 
 const fullMap = byFilename(fullModules);
 const thumbMap = byFilename(thumbModules);
-const screenMap = byFilename(screenModules);
+const screenMap = { ...byFilename(screenModules), ...byFilename(flatScreenModules) };
 
 /**
  * Returns the optimized URL for an image path from the JSON data.

@@ -17,7 +17,7 @@ const PEOPLE = [
         name: 'Abdullah',
         role: 'Mobile Developer',
         image: abdullahImg,
-        bio: 'Abdullah builds mobile apps from start to finish with React Native for iOS and Android, including the backend, payments and app store submission. Nsuna and Souqna are live, and Pizzeria Limone, Betsie and GymProJa are in progress.',
+        bio: 'Abdullah builds mobile apps from start to finish with React Native for iOS and Android, including the backend, payments and app store submission. LoadMe Driver, Nsuna and Souqna are live, and Pizzeria Limone, Betsie and GymProJa are in progress.',
         skills: ['React Native (iOS & Android)', 'TypeScript, Node.js, Firebase', 'Stripe & in-app payments', 'App Store & Play Store releases'],
     },
 ];
