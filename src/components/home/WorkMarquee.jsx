@@ -1,0 +1,53 @@
+import { useRef } from 'react';
+import { gsap, useGSAP, prefersReducedMotion } from '../../motion/gsap';
+import useScrollSpeedLoops from '../../motion/useScrollSpeedLoops';
+import { imagesInFolder } from '../../assets/imageMap.js';
+import SectionHeading from '../ui/SectionHeading';
+
+// Every image dropped into `assets/images/recents` shows up here automatically.
+const recents = imagesInFolder('recents', 'small');
+const half = Math.ceil(recents.length / 2);
+const ROWS = [recents.slice(0, half), recents.slice(half)];
+
+const WorkMarquee = () => {
+    const root = useRef(null);
+    const loops = useRef([]);
+
+    useGSAP(() => {
+        if (prefersReducedMotion()) return;
+        // Each track holds its images twice; sliding it by half its width loops seamlessly.
+        loops.current = [...root.current.querySelectorAll('.marquee__track')].map((track, i) =>
+            gsap.fromTo(track,
+                { xPercent: i % 2 ? -50 : 0 },
+                { xPercent: i % 2 ? 0 : -50, duration: 60, ease: 'none', repeat: -1 })
+        );
+    }, { scope: root });
+
+    // Scrolling speeds the rows up, and scrolling back up reverses them.
+    useScrollSpeedLoops(root, loops, { gain: 0.25, max: 6 });
+
+    if (recents.length === 0) return null;
+
+    return (
+        <section className="work-marquee" id="work" ref={root}>
+            <div className="container">
+                <SectionHeading eyebrow="Recent work" title="A few things we made recently" />
+            </div>
+            <div className="marquee">
+                {ROWS.map((row, r) => (
+                    <div className="marquee__row" key={r}>
+                        <div className="marquee__track">
+                            {[...row, ...row].map((image, i) => (
+                                <figure className="marquee__item" key={`${image.path}-${i}`} aria-hidden={i >= row.length}>
+                                    <img src={image.url} alt={i < row.length ? 'Recent Nexmax design project' : ''} loading="lazy" width="720" height="960" />
+                                </figure>
+                            ))}
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </section>
+    );
+};
+
+export default WorkMarquee;

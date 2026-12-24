@@ -1,0 +1,50 @@
+import { useRef } from 'react';
+import { gsap, useGSAP, prefersReducedMotion } from '../../motion/gsap';
+import useScrollSpeedLoops from '../../motion/useScrollSpeedLoops';
+
+const ROWS = [
+    ['Lead magnets', 'KDP covers', 'Social media content', 'AI content', 'Workbooks', 'Pitch decks'],
+    ['Web apps', 'iOS & Android', 'AI integration', 'FFmpeg', 'WebRTC', 'Brand collateral'],
+];
+
+// Two rows of big type sliding in opposite directions. Scrolling speeds them
+// up (and reverses them on the way back up) and leans them into the motion.
+const KineticBand = () => {
+    const root = useRef(null);
+    const loops = useRef([]);
+    const skew = useRef(null);
+
+    useGSAP(() => {
+        if (prefersReducedMotion()) return;
+        loops.current = [...root.current.querySelectorAll('.kinetic__track')].map((track, i) =>
+            gsap.fromTo(track,
+                { xPercent: i % 2 ? -50 : 0 },
+                { xPercent: i % 2 ? 0 : -50, duration: 40, ease: 'none', repeat: -1 })
+        );
+        skew.current = gsap.quickTo(root.current.querySelectorAll('.kinetic__row'), 'skewX', { duration: 0.5, ease: 'power3' });
+    }, { scope: root });
+
+    useScrollSpeedLoops(root, loops, {
+        gain: 0.3,
+        max: 8,
+        onVelocity: (velocity) => skew.current?.(Math.max(Math.min(-velocity * 0.4, 12), -12)),
+    });
+
+    return (
+        <section className="kinetic" ref={root} aria-label="What we make">
+            {ROWS.map((words, r) => (
+                <div className={`kinetic__row ${r % 2 ? 'kinetic__row--outline' : ''}`} key={r}>
+                    <div className="kinetic__track">
+                        {[...words, ...words].map((word, i) => (
+                            <span key={`${word}-${i}`} aria-hidden={i >= words.length}>
+                                {word}<i aria-hidden="true">✦</i>
+                            </span>
+                        ))}
+                    </div>
+                </div>
+            ))}
+        </section>
+    );
+};
+
+export default KineticBand;

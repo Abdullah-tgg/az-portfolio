@@ -2,13 +2,14 @@ import { useEffect } from 'react';
 
 // Watches every element with `.reveal` (and not yet `.is-visible`) and adds
 // `.is-visible` the first time it scrolls into view. Pair with the CSS in
-// App.css that animates `.reveal` -> `.reveal.is-visible`.
+// src/styles/base.css that animates `.reveal` -> `.reveal.is-visible`.
 //
-// Mount once at the App root. Re-runs when the route changes so freshly
-// rendered nodes get observed.
-export default function useReveal(deps = []) {
+// Mount once at the App root. A MutationObserver also picks up `.reveal`
+// nodes rendered later (lazy-loaded routes, data fetched after mount), which
+// a one-off query on route change would miss and leave invisible.
+export default function useReveal() {
     useEffect(() => {
-        if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
+        if (!('IntersectionObserver' in window)) {
             // Fallback: just show everything immediately.
             document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
             return;
@@ -26,10 +27,23 @@ export default function useReveal(deps = []) {
             { threshold: 0.12, rootMargin: '0px 0px -60px 0px' }
         );
 
-        const targets = document.querySelectorAll('.reveal:not(.is-visible)');
-        targets.forEach((el) => observer.observe(el));
+        const observeWithin = (root) => {
+            if (root.matches?.('.reveal:not(.is-visible)')) observer.observe(root);
+            root.querySelectorAll?.('.reveal:not(.is-visible)').forEach((el) => observer.observe(el));
+        };
 
-        return () => observer.disconnect();
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, deps);
+        observeWithin(document.body);
+
+        const mutations = new MutationObserver((records) => {
+            records.forEach((record) => record.addedNodes.forEach((node) => {
+                if (node.nodeType === Node.ELEMENT_NODE) observeWithin(node);
+            }));
+        });
+        mutations.observe(document.body, { childList: true, subtree: true });
+
+        return () => {
+            mutations.disconnect();
+            observer.disconnect();
+        };
+    }, []);
 }

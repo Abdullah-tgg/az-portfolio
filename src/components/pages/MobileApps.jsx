@@ -1,69 +1,59 @@
+import useDocumentMeta from '../../hooks/useDocumentMeta';
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import Hero from '../Hero.jsx';
-import MobileApps from '../../assets/data/mobile-apps.json';
-import { resolveImage } from '../../assets/imageMap.js';
-import abdullahImg from '../../assets/images/team/abdullah.png';
+import { FaArrowRight } from 'react-icons/fa6';
+import PageHero from '../ui/PageHero';
+import useTilt from '../../motion/useTilt';
+import apps from '../../assets/data/mobile-apps.json';
+import { resolveScreen } from '../../assets/imageMap.js';
+import abdullahImg from '../../assets/images/team/abdullah.png?w=160&format=webp';
 
-const MobileAppsPage = () => {
-    const heroContent = {
-        title: 'Mobile Apps',
-        subtitle: 'Production iOS & Android apps built end-to-end by Nexmax — React Native, TypeScript, payments, store releases.',
-    };
+const AppCard = ({ app }) => {
+    const ref = useRef(null);
+    useTilt(ref, 5);
+    const live = Boolean(app.links?.appStore || app.links?.playStore);
 
     return (
-        <>
-            <Hero content={heroContent} image={abdullahImg} />
-
-            <section className="container my-5">
-                <div className="d-flex align-items-center justify-content-center gap-3 designer-credit">
-                    <img
-                        src={abdullahImg}
-                        alt="Abdullah"
-                        className="rounded-circle"
-                        style={{ width: '64px', height: '64px', objectFit: 'cover' }}
-                    />
-                    <div>
-                        <p className="mb-0"><strong>Built by Abdullah</strong></p>
-                        <p className="mb-0 text-secondary small">Mobile Developer at Nexmax</p>
-                    </div>
+        <Link to={`/mobile-apps/${app.id}`} className="app-card" ref={ref} data-cursor="View">
+            <div className="app-card__screen">
+                <div className="phone-frame phone-frame--sm">
+                    <img src={resolveScreen(app.images?.[1] ?? app.images?.[0])} alt="" loading="lazy" />
                 </div>
-            </section>
-
-            <section className="my-5">
-                <div className="container portfolio">
-                    <div className="row reveal reveal-stagger">
-                        {MobileApps && MobileApps.length > 0 && MobileApps.map((app) => (
-                            <div className="col-md-4 col-sm-6 col-12 mb-4" key={app.id}>
-                                <Link to={`/mobile-apps/${app.id}`} className="text-decoration-none">
-                                    <div className="card portfolio-item mx-auto ebook-card p-0">
-                                        <div className="portfolio-item-caption d-flex align-items-center justify-content-center h-100 w-100">
-                                            <div className="portfolio-item-caption-content text-center text-white">
-                                                {app.title}
-                                                <i className="fas fa-arrow-right ms-2"></i>
-                                            </div>
-                                        </div>
-                                        <img
-                                            src={resolveImage(app.thumbnail)}
-                                            alt={app.title}
-                                            className="img-fluid rounded ebook-img w-100"
-                                            style={{ objectFit: 'cover', height: '280px', background: '#f5f5f7' }}
-                                            loading="lazy"
-                                        />
-                                    </div>
-                                    <div className="text-center mt-3">
-                                        <h5 className="mb-0 text-primary">{app.title}</h5>
-                                        {app.tagline && (
-                                            <p className="text-secondary small mb-0">{app.tagline}</p>
-                                        )}
-                                    </div>
-                                </Link>
-                            </div>
-                        ))}
-                    </div>
+            </div>
+            <div className="app-card__meta">
+                <div>
+                    <h2 className="app-card__title">{app.title}</h2>
+                    {app.tagline && <p className="app-card__tagline">{app.tagline}</p>}
                 </div>
-            </section>
-        </>
+                <span className={`badge ${live ? 'badge--live' : ''}`}>{live ? 'Live' : 'Built'}</span>
+            </div>
+            <FaArrowRight className="app-card__arrow" aria-hidden="true" />
+            <span className="tilt-glare" aria-hidden="true" />
+        </Link>
     );
 };
 
-export default MobileAppsPage;
+const MobileApps = () => {
+    useDocumentMeta('Mobile Apps', 'iOS and Android apps built by Nexmax with React Native, including payments and store releases.');
+    return (
+    <>
+        <PageHero
+            eyebrow="Development"
+            title="Mobile apps"
+            subtitle="iOS and Android apps we built with React Native and TypeScript, including payments and store releases."
+            credit={{ image: abdullahImg, name: 'Built by Abdullah', role: 'Full-Stack Engineer at Nexmax' }}
+        />
+        <section className="section section--tight">
+            <div className="container">
+                <ul className="app-grid reveal reveal-stagger">
+                    {apps.map((app) => (
+                        <li key={app.id}><AppCard app={app} /></li>
+                    ))}
+                </ul>
+            </div>
+        </section>
+    </>
+);
+};
+
+export default MobileApps;

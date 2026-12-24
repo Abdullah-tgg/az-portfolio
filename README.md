@@ -3,41 +3,47 @@
 Portfolio website for **Nexmax**, a small studio that ships polished design and
 software under one roof. We work across two crafts:
 
-- **Design** — lead-magnet ebooks, KDP book covers and brand collateral, by **Abeera Zafar**.
-- **Mobile development** — production iOS & Android apps (React Native), by **Abdullah**.
+- **Design and content**: lead-magnet ebooks, KDP book covers, social media and AI-generated content, by **Abeera Zafar**.
+- **Engineering**: web and mobile apps, AI integrations, FFmpeg and WebRTC, by **Abdullah**.
 
-Built as a single-page React application with client-side routing, deployed as
-a static site to GitHub Pages.
+A single-page React app with client-side routing, smooth scrolling and
+scroll-driven animation, deployed as a static site to GitHub Pages.
 
-> Live site: <https://abdullah-tgg.github.io/az-portfolio>
+> Live site: <https://nexmax.org>
 
 ---
 
 ## Features
 
-- **Hero** with the Nexmax brand and a one-line studio pitch.
-- **Recent Work carousel** — horizontal Swiper carousel that auto-bundles every
-  image dropped into `src/assets/images/recents/` (no JSON to maintain).
-- **What We Do** — three service cards: Ebooks & Lead Magnets, KDP Book Covers, Mobile Apps.
-- **About Nexmax** with team avatars (Abeera + Abdullah) and a link to a
-  longer studio page.
-- **Testimonials** carousel of client feedback.
-- **Contact form** powered by [EmailJS](https://www.emailjs.com/) (no backend).
-- **WhatsApp** floating quick-contact button.
-
-### Sections by craft
-
-**Design pages** (credit Abeera Zafar):
-
-- `/ebooks-designing` — eBook & lead-magnet showcase, modal carousel per item.
-- `/kdp-designs` — KDP/Kindle book cover showcase.
-- `/ebook-details/:id` — long-form detail page for a single ebook.
-
-**Mobile development pages** (credit Abdullah):
-
-- `/mobile-apps` — grid of mobile app projects.
-- `/mobile-apps/:id` — detail page with screenshots, stack, platforms and
-  optional store links.
+- **Dark, animated design system** — custom CSS (no Bootstrap), brand-blue accent,
+  self-hosted Bricolage Grotesque + Instrument Serif.
+- **Motion layer** — Lenis smooth scrolling driven by GSAP's ticker, ScrollTrigger
+  reveals, SplitText line reveals, a once-per-session preloader, page transitions,
+  and a custom cursor, magnetic buttons and tilt cards on desktop.
+- **3D layer** (`src/three`) — one fixed React Three Fiber canvas behind the home
+  page. Real work floats in the hero as 3D cards plus a drag-to-spin phone, then
+  drifts into the background and flies away as you scroll. Loaded lazily, only
+  on screens ≥ 900px with WebGL 2 and enough cores/memory; everyone else gets
+  the CSS collage.
+- **Design showcase ring** — all ebook + KDP projects on a 3D ring in the same
+  canvas: scroll turns it, drag spins it, arrows step it, clicking a cover opens
+  its gallery. Without 3D it's a swipeable row of the same covers.
+- **App development section** — a sticky section that walks through the apps as
+  you scroll: a 3D phone spins between apps and swaps its screen while its back
+  (with the Nexmax mark) faces you; case-study text, app index and progress bar
+  alongside. Without 3D, a CSS phone cross-fades between the screens.
+- **Finishing touches** — a kinetic type band that speeds up and leans with
+  scroll velocity, mouse drag-to-scroll testimonials with a progress bar, and a
+  paper plane that launches when the contact form sends (EmailJS is loaded only
+  on submit).
+- **Per-page titles and descriptions** via `src/hooks/useDocumentMeta.js`.
+- **Reduced motion respected** — no preloader, cursor or split text; content shows
+  immediately for visitors who ask for less motion.
+- **Home** — hero with a floating collage of real work, a scroll-reactive "recent
+  work" marquee, services, animated stats, studio, full-length testimonials and a
+  contact form ([EmailJS](https://www.emailjs.com/), no backend).
+- **Optimised images** — every image is converted to WebP at build time in the
+  sizes the page needs; app mockups are cropped to just their screen.
 
 ## Tech Stack
 
@@ -46,8 +52,11 @@ a static site to GitHub Pages.
 | Framework | [React 19](https://react.dev/) |
 | Build tool | [Vite 8](https://vite.dev/) (Rolldown) |
 | Routing | [React Router 7](https://reactrouter.com/) |
-| Styling | [Bootstrap 5](https://getbootstrap.com/) + custom CSS |
-| Carousels | [Swiper 14](https://swiperjs.com/) & [react-responsive-carousel](https://www.npmjs.com/package/react-responsive-carousel) |
+| Animation | [GSAP 3](https://gsap.com/) (ScrollTrigger, SplitText) + [Motion](https://motion.dev/) |
+| Smooth scroll | [Lenis](https://lenis.darkroom.engineering/) |
+| 3D | [three.js](https://threejs.org/) + [React Three Fiber](https://r3f.docs.pmnd.rs/) + [drei](https://drei.docs.pmnd.rs/) |
+| Images | [vite-imagetools](https://github.com/JonasKruckenberg/imagetools) |
+| Icons | [react-icons](https://react-icons.github.io/react-icons/) |
 | Email | [@emailjs/browser](https://www.emailjs.com/) |
 | Linting | [ESLint 9](https://eslint.org/) (flat config) |
 | Deployment | [gh-pages](https://www.npmjs.com/package/gh-pages) → GitHub Pages |
@@ -56,81 +65,83 @@ a static site to GitHub Pages.
 
 ```
 az-portfolio/
-├── index.html                  # Vite entry HTML
-├── vite.config.js              # Vite config (base path, dev server)
-├── eslint.config.js            # ESLint flat config
-├── package.json
+├── index.html                  # Vite entry HTML (meta, icons)
+├── vite.config.js              # imagetools (+ app-screen crop), 404.html fallback
+├── public/                     # CNAME, favicons, og-image.png, site.webmanifest
 └── src/
-    ├── main.jsx                # App bootstrap (ReactDOM + BrowserRouter)
-    ├── App.jsx                 # Top-level routes
-    ├── App.css                 # Global styles
+    ├── main.jsx                # Fonts, styles, BrowserRouter
+    ├── App.jsx                 # Shell (smooth scroll, cursor, preloader) + lazy routes
+    ├── styles/                 # tokens, base, components, sections, pages
+    ├── three/                  # 3D layer: Stage (canvas), stations (where objects
+    │                           # sit per scroll stop), Ring (showcase), AppPhone, ringInput,
+    │                           # scrollLayout, capability
+    ├── motion/                 # GSAP setup, SmoothScroll, Cursor, Preloader,
+    │                           # RevealText, Counter, useMagnetic, useTilt
+    ├── hooks/useReveal.js      # .reveal → .is-visible on scroll
     ├── assets/
-    │   ├── data/               # JSON data driving the showcase pages
-    │   │   ├── ebooks.json
-    │   │   ├── kdp-books.json
-    │   │   ├── mobile-apps.json
-    │   │   └── testimonials.json
-    │   ├── images/
-    │   │   ├── apps/           # mobile app mockups (placeholder.png for now)
-    │   │   ├── backgrounds/    # hero & section backgrounds
-    │   │   ├── brand/          # nexmax-logo.png, favicon
-    │   │   ├── design/         # all eBook / KDP design images (flat)
-    │   │   ├── icons/          # icon-whatsapp.png, etc.
-    │   │   ├── recents/        # images shown in the home Recent Work carousel
-    │   │   ├── services/       # 3 service-card thumbnails
-    │   │   └── team/           # abeera-zafar.png, abdullah.png
-    │   └── imageMap.js         # eager glob → resolveImage(filename)
+    │   ├── data/               # ebooks, kdp-books, mobile-apps, testimonials (JSON)
+    │   ├── images/             # design/, recents/, apps/, team/, services/, brand/…
+    │   └── imageMap.js         # resolveImage / resolveScreen / imagesInFolder
     └── components/
-        ├── Header.jsx          # Navbar with Design dropdown + Mobile Apps
-        ├── Footer.jsx
-        ├── Hero.jsx            # Reusable hero (accepts content + image props)
-        ├── About.jsx
-        ├── Portfolio.jsx       # 3-card "What We Do" grid
-        ├── RecentsCarousel.jsx # Auto-globs images/recents
-        ├── Testimonials.jsx
-        ├── Contact.jsx
-        ├── Whatsapp.jsx
-        └── pages/
-            ├── Home.jsx
-            ├── DetailedAbout.jsx
-            ├── Blogs.jsx
-            ├── EbooksDesigning.jsx
-            ├── EbookDetails.jsx
-            ├── KDPDesigns.jsx
-            ├── MobileApps.jsx
-            └── MobileAppDetails.jsx
+        ├── layout/             # Header, Footer, Whatsapp
+        ├── ui/                 # Button, SectionHeading, PageHero, Modal, Gallery
+        ├── home/               # HomeHero, HeroScene3D, WorkMarquee, Services, Stats,
+        │                       # RingShowcase, AppsShowcase, Studio, KineticBand,
+        │                       # Testimonials, Contact
+        ├── design/             # DesignGallery (Ebooks + KDP pages), ProjectModal
+        └── pages/              # one component per route
 ```
 
 ### How images are loaded
 
-Vite only bundles assets that are statically `import`ed (or referenced through
-`import.meta.glob`). Image paths stored as plain strings inside JSON files
-aren't seen by the bundler and would 404 in production. To handle that:
+Image paths stored as plain strings in the JSON files aren't seen by the
+bundler, so `src/assets/imageMap.js` globs the image folders and looks images
+up by **filename** (any folder prefix in the JSON is ignored):
 
-- **`src/assets/imageMap.js`** uses `import.meta.glob('./images/**/*.{png,...}', { eager: true })`
-  to bundle every image under `src/assets/images/`. It exposes `resolveImage(path)`
-  which strips a path string to its filename and returns the bundled URL.
-- **JSON data files** can use any path style (`"placeholder.png"`,
-  `"images/apps/foo.png"`, etc.) — only the filename is used for lookup.
-- **Components** wrap image src values from JSON with `resolveImage(...)`.
-- **`RecentsCarousel`** has its own `import.meta.glob` over `images/recents/`
-  so dropping a new image into that folder is enough — no config required.
+- `resolveImage(path, 'thumb' | 'full')` — 800px or 1600px WebP.
+- `resolveScreen(path)` — an app mockup cropped to its screen (`?screen=iphone`
+  in `vite.config.js`), for drawing inside the CSS phone frame.
+- `imagesInFolder('recents')` — every image in a folder, sorted by filename.
+
+The original PNG/JPGs stay in the repo; only the converted WebP files ship.
 
 ## Routes
 
 | Path | Component | Description |
 | --- | --- | --- |
-| `/` | `Home` | Hero, recents carousel, services, about, testimonials, contact |
-| `/DetailedAbout` | `DetailedAbout` | Long-form studio page with team bios |
-| `/blogs` | `Blogs` | Blog listing |
-| `/ebooks-designing` | `EbooksDesigning` | eBook design showcase (Abeera) |
-| `/ebook-details/:id` | `EbookDetails` | Individual eBook detail page |
-| `/kdp-designs` | `KDPDesigns` | KDP cover design showcase (Abeera) |
-| `/mobile-apps` | `MobileApps` | Mobile app project grid (Abdullah) |
-| `/mobile-apps/:id` | `MobileAppDetails` | App detail with stack & store links |
+| `/` | `Home` | Hero, recent work, services, stats, design showcase, app development, studio, testimonials, contact |
+| `/DetailedAbout` | `DetailedAbout` | Studio page with team bios |
+| `/blogs` | `Blogs` | Latest posts from Abeera's Medium |
+| `/ebooks-designing` | `EbooksDesigning` | Ebook design showcase (Abeera) |
+| `/ebook-details/:id` | `EbookDetails` | Single ebook page |
+| `/kdp-designs` | `KDPDesigns` | KDP cover showcase (Abeera) |
+| `/mobile-apps` | `MobileApps` | Mobile app grid (Abdullah) |
+| `/mobile-apps/:id` | `MobileAppDetails` | App detail with screenshots, stack & store links |
+| `*` | `NotFound` | 404 page |
 
-The router is mounted with `basename="/az-portfolio"` so the site works under
-the GitHub Pages sub-path.
+The site is served from the root of `nexmax.org`, so there's no base path.
+GitHub Pages has no SPA rewrites, so the build (see `vite.config.js`):
+
+- writes a copy of `index.html` for every known route as `<route>.html`
+  (e.g. `kdp-designs.html`, `mobile-apps/nsuna.html`, `ebook-details/3.html`)
+  plus `mobile-apps/index.html`, so each page is served with a 200 and can be
+  indexed;
+- writes `404.html` for anything else, where React Router shows the
+  "Page not found" page.
+
+New apps and ebooks in the JSON data get their route files automatically.
+
+## Performance
+
+Lighthouse (mobile, simulated slow 4G) on the production build: Performance
+~80, Accessibility 100, Best Practices 100, SEO 100 on home, ebooks and app
+pages. What keeps it there:
+
+- Only the shell and the hero are in the first JS bundle (~147 KB gzip):
+  every route, the home sections below the hero, Motion, EmailJS and the
+  3D layer are separate chunks.
+- Images are WebP at the size they're shown, with intrinsic width/height.
+- Fonts are self-hosted; there are no third-party scripts on first load.
 
 ## Adding content
 
@@ -150,95 +161,53 @@ Add an entry to `src/assets/data/mobile-apps.json`:
   "year": "2026",
   "links": {
     "playStore": "https://play.google.com/...",
-    "appStore": "https://apps.apple.com/...",
-    "website": "https://...",
-    "github": "https://github.com/..."
+    "appStore": "https://apps.apple.com/..."
   },
-  "thumbnail": "my-app-cover.png",
-  "images": ["my-app-1.png", "my-app-2.png"]
+  "thumbnail": "myAppThumbnail.png",
+  "images": ["m1.png", "m2.png"]
 }
 ```
 
-`links` is **optional** — apps that aren't published yet can omit it entirely
-or include only some keys (e.g. just `playStore`). Drop the referenced images
-into `src/assets/images/apps/` and they're picked up automatically.
+Put the images in `src/assets/images/apps/<app>/`. Screenshots should use the
+same 1080×1920 iPhone mockup template as the existing ones, so the screen crop
+lines up. `links` is optional.
 
 ### A new ebook or KDP cover
 
-Add an entry to `ebooks.json` or `kdp-books.json` and drop the image files
-into `src/assets/images/design/`. The filename is what gets matched.
+Add an entry to `ebooks.json` or `kdp-books.json` and drop the images into
+`src/assets/images/design/`. The filename is what gets matched.
 
-### A new "recent work" carousel item
+### A new "recent work" item
 
-Drop an image into `src/assets/images/recents/`. That's it — no JSON, no
-import. `RecentsCarousel` sorts by filename, so prefix with a number if you
-want to control the order.
+Drop an image into `src/assets/images/recents/`. It appears in the marquee
+automatically, ordered by filename.
 
 ## Getting Started
 
-### Prerequisites
-
-- **Node.js** ≥ 20.19 (required by Vite 8)
-- **npm** ≥ 10
-
-### Install
+Requires **Node.js** ≥ 20.19 (Vite 8) and **npm** ≥ 10.
 
 ```bash
 git clone https://github.com/abdullah-tgg/az-portfolio.git
 cd az-portfolio
 npm install
-```
-
-### Run the dev server
-
-```bash
-npm run dev
-```
-
-The app runs at <http://localhost:3000/az-portfolio/> with hot module replacement.
-
-### Lint
-
-```bash
-npm run lint
-```
-
-### Build for production
-
-```bash
-npm run build
-```
-
-The production bundle is emitted to `dist/`.
-
-### Preview the production build locally
-
-```bash
-npm run preview
+npm run dev      # http://localhost:3000
 ```
 
 ## Deployment
-
-The site is deployed to GitHub Pages from the `dist/` folder via `gh-pages`:
 
 ```bash
 npm run deploy
 ```
 
-This runs `npm run build` first (via `predeploy`) and then publishes `dist/`
-to the `gh-pages` branch.
-
-> **Note:** the `base` in `vite.config.js` and the `basename` on `BrowserRouter`
-> in `src/main.jsx` are both set to `/az-portfolio/`. If you fork this project
-> under a different repository name, update both values to match.
+Builds the site (via `predeploy`) and publishes `dist/` to the `gh-pages`
+branch. `public/CNAME` keeps the custom domain.
 
 ## Configuration
 
 ### EmailJS
 
-The contact form uses EmailJS. To make it work in your own deployment, set up
-an EmailJS account and update the service / template / public key inside
-`src/components/Contact.jsx`.
+The contact form's service, template and public key are in
+`src/components/home/Contact.jsx`.
 
 ## Scripts
 
@@ -252,5 +221,5 @@ an EmailJS account and update the service / template / public key inside
 
 ## Credits
 
-- **Design** — all design work in this portfolio is by **Abeera Zafar** (Nexmax Lead Designer).
-- **Mobile development** — apps and the site itself are built by **Abdullah** (Nexmax Mobile Developer).
+- **Design**: all design work in this portfolio is by **Abeera Zafar** (Nexmax Designer & Content Creator).
+- **Engineering**: apps and the site itself are built by **Abdullah** (Nexmax Full-Stack Engineer).

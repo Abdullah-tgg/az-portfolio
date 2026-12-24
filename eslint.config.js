@@ -35,4 +35,10 @@ export default [
       'react/prop-types': 'off',
     },
   },
+  {
+    // React Three Fiber elements take three.js props (roughness, intensity,
+    // position...) that the DOM-oriented rule doesn't know about.
+    files: ['src/three/**/*.{js,jsx}'],
+    rules: { 'react/no-unknown-property': 'off' },
+  },
 ];

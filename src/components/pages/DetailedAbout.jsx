@@ -1,95 +1,82 @@
-import Hero from '../Hero.jsx';
-import { Link } from 'react-router-dom';
-import abdullahImg from '../../assets/images/team/abdullah.png';
-import abeeraImg from '../../assets/images/team/abeera-zafar.png';
+import useDocumentMeta from '../../hooks/useDocumentMeta';
+import { FaCheck } from 'react-icons/fa6';
+import PageHero from '../ui/PageHero';
+import Button from '../ui/Button';
+import abdullahImg from '../../assets/images/team/abdullah.png?w=640&format=webp';
+import abeeraImg from '../../assets/images/team/abeera-zafar.png?w=640&format=webp';
+
+const PEOPLE = [
+    {
+        name: 'Abeera Zafar',
+        role: 'Designer & Content Creator',
+        image: abeeraImg,
+        bio: 'Abeera is a designer and content creator. She designs marketing material such as ebooks, workbooks, lead magnets, KDP book covers, fillable PDFs, flyers and brochures, and creates social media content, using AI tools to generate copy and visuals faster. She has designed more than 200 lead magnets for over 50 businesses.',
+        skills: ['Lead-magnet ebook design', 'KDP & Kindle book covers', 'Workbooks, checklists, interactive PDFs', 'Social media content: posts, carousels, reels', 'AI content generation: copy, images and visuals', 'Flyers, brochures and brand collateral'],
+    },
+    {
+        name: 'Abdullah',
+        role: 'Full-Stack Engineer',
+        image: abdullahImg,
+        bio: 'Abdullah is a full-stack engineer. He builds web and mobile apps end to end, from the backend and APIs to the iOS, Android and web front ends, and adds AI features, video processing with FFmpeg and real-time audio and video with WebRTC. LoadMe Driver, Nsuna and Souqna are live, and Pizzeria Limone, Betsie and GymProJa are in progress.',
+        skills: ['React, React Native and TypeScript', 'Node.js backends and APIs, Firebase', 'AI integrations: LLMs, chat and automation', 'Video and real-time: FFmpeg and WebRTC', 'Payments and App Store / Play Store releases'],
+    },
+];
 
 const DetailedAbout = () => {
-    const heroContent = {
-        title: 'About Nexmax',
-        subtitle: 'A small studio shipping polished design and software.',
-    };
+    useDocumentMeta('About', 'Nexmax is a two-person design and development studio in Islamabad, Pakistan.');
     return (
-        <>
-            <Hero content={heroContent} />
-            <div className="container my-5">
-                <div className="row">
-                    <div className="col-12">
-                        <p className="lead">
-                            Nexmax is a two-person studio that helps founders, publishers and small
-                            teams turn rough ideas into things people actually use. We work across
-                            two crafts under one roof: <strong>design</strong> (lead-magnet ebooks,
-                            KDP book covers, brand collateral) and <strong>mobile development</strong>
-                            {' '}(production iOS and Android apps).
-                        </p>
-                        <p className="lead">
-                            One brand, two crafts, zero hand-offs — when a project needs both
-                            screens and pages, you talk to the same people through the whole thing.
-                        </p>
-                    </div>
-                </div>
+    <>
+        <PageHero
+            eyebrow="About"
+            title="About Nexmax"
+            subtitle="A small studio shipping polished design and software."
+        />
 
-                <div className="row mt-5">
-                    <div className="col-md-6 mb-5">
-                        <div className="text-center mb-3">
-                            <img
-                                src={abeeraImg}
-                                alt="Abeera Zafar"
-                                className="rounded-circle"
-                                style={{ width: '160px', height: '160px', objectFit: 'cover' }}
-                            />
-                        </div>
-                        <h3 className="text-center mb-2">Abeera Zafar</h3>
-                        <p className="text-center text-secondary"><em>Lead Designer</em></p>
-                        <p>
-                            Abeera is a content designer specialising in marketing collateral —
-                            ebooks, workbooks, lead magnets, KDP book covers, fillable PDFs,
-                            flyers and brochures. She has shipped 200+ lead magnets for 50+
-                            businesses and treats every page as a conversion surface.
-                        </p>
-                        <ul className="list-unstyled">
-                            <li>✅ Lead-magnet ebook design</li>
-                            <li>✅ KDP & Kindle book covers</li>
-                            <li>✅ Workbooks, checklists, interactive PDFs</li>
-                            <li>✅ Flyers, brochures, social-media templates</li>
-                        </ul>
-                    </div>
-
-                    <div className="col-md-6 mb-5">
-                        <div className="text-center mb-3">
-                            <img
-                                src={abdullahImg}
-                                alt="Abdullah"
-                                className="rounded-circle"
-                                style={{ width: '160px', height: '160px', objectFit: 'cover' }}
-                            />
-                        </div>
-                        <h3 className="text-center mb-2">Abdullah</h3>
-                        <p className="text-center text-secondary"><em>Mobile Developer</em></p>
-                        <p>
-                            Abdullah builds production mobile apps end to end — React Native on
-                            iOS and Android, with the backend, payments and store-submission work
-                            included. Recent shipped work includes Nsuna and Souqna, plus
-                            in-progress builds for Pizzeria Limone, Betsie and GymProJa.
-                        </p>
-                        <ul className="list-unstyled">
-                            <li>✅ React Native (iOS &amp; Android)</li>
-                            <li>✅ TypeScript, Node.js, Firebase</li>
-                            <li>✅ Stripe &amp; in-app payments</li>
-                            <li>✅ App Store &amp; Play Store releases</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div className="text-center my-5">
-                    <p className="lead mb-3">Have a project in mind?</p>
-                    <Link className="btn btn-xl btn-outline-dark" to="/#contact">
-                        Let&apos;s Chat
-                        <i className="fas fa-arrow-right ms-2"></i>
-                    </Link>
-                </div>
+        <section className="section section--tight">
+            <div className="container about-intro reveal">
+                <p>
+                    Nexmax is a two-person studio that helps founders, publishers and small teams turn
+                    rough ideas into things people actually use. We work across two crafts under one
+                    roof: <strong>design and content</strong> (lead-magnet ebooks, KDP book covers, social media and AI-generated content)
+                    and <strong>engineering</strong> (web and mobile apps, AI features, video and real-time).
+                </p>
+                <p>
+                    One brand, two crafts, zero hand-offs. If a project needs both an app and pages,
+                    you talk to the same two people the whole way through.
+                </p>
             </div>
-        </>
-    );
+        </section>
+
+        <section className="section section--tight">
+            <div className="container people">
+                {PEOPLE.map((person) => (
+                    <article className="profile reveal" key={person.name}>
+                        <div className="profile__photo">
+                            <img src={person.image} alt={person.name} loading="lazy" />
+                        </div>
+                        <div className="profile__body">
+                            <p className="eyebrow">{person.role}</p>
+                            <h2 className="profile__name">{person.name}</h2>
+                            <p className="profile__bio">{person.bio}</p>
+                            <ul className="checklist">
+                                {person.skills.map((skill) => (
+                                    <li key={skill}><FaCheck aria-hidden="true" /> {skill}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    </article>
+                ))}
+            </div>
+        </section>
+
+        <section className="section section--tight">
+            <div className="container cta-band reveal">
+                <p className="cta-band__title">Have a project in mind?</p>
+                <Button to="/#contact">Let&apos;s chat</Button>
+            </div>
+        </section>
+    </>
+);
 };
 
 export default DetailedAbout;

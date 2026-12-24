@@ -1,25 +1,28 @@
-import Hero from '../Hero.jsx';
-import Portfolio from '../Portfolio';
-import About from '../About';
-import Contact from '../Contact';
-import Testimonials from '../Testimonials';
-import RecentsCarousel from '../RecentsCarousel';
+import useDocumentMeta from '../../hooks/useDocumentMeta';
+import HomeHero from '../home/HomeHero';
+import HeroScene3D from '../home/HeroScene3D';
+import { lazy, Suspense } from 'react';
+import { usePreloaded } from '../../motion/boot';
+
+// Everything below the hero is a separate chunk, so the first paint only
+// waits for the hero's code.
+const BelowTheFold = lazy(() => import('../home/BelowTheFold'));
+
+const BelowTheFoldFallback = () => <div style={{ minHeight: '200vh' }} aria-busy="true" />;
 
 const Home = () => {
-    const heroContent = {
-        title: 'Nexmax',
-        subtitle: `A small studio shipping polished design and software — lead-magnet ebooks, KDP book covers and production mobile apps.`,
-    }
+    useDocumentMeta();
+    // Wait for the intro so its animation has the main thread to itself.
+    const preloaded = usePreloaded();
     return (
-        <>
-            <Hero content={heroContent} />
-            <RecentsCarousel />
-            <Portfolio />
-            <About />
-            <Testimonials />
-            <Contact />
-        </>
-    )
-}
+    <>
+        <HeroScene3D />
+        <HomeHero />
+        <Suspense fallback={<BelowTheFoldFallback />}>
+            {preloaded ? <BelowTheFold /> : <BelowTheFoldFallback />}
+        </Suspense>
+    </>
+);
+};
 
-export default Home
+export default Home;
