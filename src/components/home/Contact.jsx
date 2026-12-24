@@ -32,7 +32,7 @@ const PaperPlane = () => (
     </motion.svg>
 );
 
-const SERVICES = ['Ebook or lead magnet', 'KDP book', 'Mobile app', 'Something else'];
+const SERVICES = ['Ebook or lead magnet', 'KDP book', 'Web or mobile app', 'Something else'];
 const EMPTY = { name: '', email: '', service: SERVICES[0], message: '' };
 
 const Contact = () => {

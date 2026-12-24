@@ -26,9 +26,9 @@ const SERVICES = [
     },
     {
         number: '03',
-        title: 'Mobile Apps',
-        text: 'iOS and Android apps built with React Native, including the backend, payments and store releases.',
-        tags: ['React Native', 'iOS & Android', 'Store releases'],
+        title: 'Web & Mobile Apps',
+        text: 'Web and mobile apps from backend to release, including AI features, video processing and real-time calls.',
+        tags: ['Web & mobile', 'AI integration', 'FFmpeg & WebRTC'],
         to: '/mobile-apps',
         image: MobileImg,
     },

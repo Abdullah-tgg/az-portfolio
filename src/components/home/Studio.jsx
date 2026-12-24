@@ -12,8 +12,8 @@ const TEAM = [
     },
     {
         name: 'Abdullah',
-        role: 'Mobile Developer',
-        focus: 'React Native apps for iOS & Android, end to end.',
+        role: 'Full-Stack Engineer',
+        focus: 'Web and mobile apps, AI integrations, video and real-time features.',
         image: abdullahImg,
     },
 ];
@@ -27,9 +27,9 @@ const Studio = () => (
                     title="Who we are"
                 />
                 <p className="studio__text reveal">
-                    Nexmax is a two-person studio: Abeera does the design and Abdullah builds the
-                    apps. We work with founders, publishers and small teams on lead-magnet ebooks,
-                    KDP book covers and mobile apps for iOS and Android.
+                    Nexmax is a two-person studio: Abeera does the design and Abdullah does the
+                    engineering. We work with founders, publishers and small teams on lead-magnet
+                    ebooks, KDP book covers, web and mobile apps, and AI features.
                 </p>
                 <div className="reveal">
                     <Button to="/DetailedAbout" variant="ghost">More about us</Button>

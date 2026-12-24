@@ -4,7 +4,7 @@ Portfolio website for **Nexmax**, a small studio that ships polished design and
 software under one roof. We work across two crafts:
 
 - **Design** — lead-magnet ebooks, KDP book covers and brand collateral, by **Abeera Zafar**.
-- **Mobile development** — production iOS & Android apps (React Native), by **Abdullah**.
+- **Engineering**: web and mobile apps, AI integrations, FFmpeg and WebRTC, by **Abdullah**.
 
 A single-page React app with client-side routing, smooth scrolling and
 scroll-driven animation, deployed as a static site to GitHub Pages.
@@ -222,4 +222,4 @@ The contact form's service, template and public key are in
 ## Credits
 
 - **Design** — all design work in this portfolio is by **Abeera Zafar** (Nexmax Lead Designer).
-- **Mobile development** — apps and the site itself are built by **Abdullah** (Nexmax Mobile Developer).
+- **Engineering**: apps and the site itself are built by **Abdullah** (Nexmax Full-Stack Engineer).

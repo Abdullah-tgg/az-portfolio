@@ -41,7 +41,7 @@ const MobileApps = () => {
             eyebrow="Development"
             title="Mobile apps"
             subtitle="iOS and Android apps we built with React Native and TypeScript, including payments and store releases."
-            credit={{ image: abdullahImg, name: 'Built by Abdullah', role: 'Mobile Developer at Nexmax' }}
+            credit={{ image: abdullahImg, name: 'Built by Abdullah', role: 'Full-Stack Engineer at Nexmax' }}
         />
         <section className="section section--tight">
             <div className="container">

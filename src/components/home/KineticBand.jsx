@@ -4,7 +4,7 @@ import useScrollSpeedLoops from '../../motion/useScrollSpeedLoops';
 
 const ROWS = [
     ['Lead magnets', 'KDP covers', 'Workbooks', 'Planners', 'Interactive PDFs', 'Pitch decks'],
-    ['iOS apps', 'Android apps', 'React Native', 'Payments', 'Store releases', 'Brand collateral'],
+    ['Web apps', 'iOS & Android', 'AI integration', 'FFmpeg', 'WebRTC', 'Brand collateral'],
 ];
 
 // Two rows of big type sliding in opposite directions. Scrolling speeds them

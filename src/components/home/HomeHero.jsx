@@ -75,7 +75,7 @@ const HomeHero = () => {
                         One brand, <span className="serif">two crafts,</span> zero hand&#8209;offs.
                     </RevealText>
                     <p className="home-hero__subtitle">
-                        We design ebooks, lead magnets and KDP books, and we build iOS and Android apps.
+                        We design ebooks, lead magnets and KDP books, and we build web and mobile apps.
                     </p>
                     <div className="home-hero__actions">
                         <Button to="/#contact">Start a project</Button>

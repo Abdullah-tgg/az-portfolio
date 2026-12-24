@@ -15,15 +15,15 @@ const PEOPLE = [
     },
     {
         name: 'Abdullah',
-        role: 'Mobile Developer',
+        role: 'Full-Stack Engineer',
         image: abdullahImg,
-        bio: 'Abdullah builds mobile apps from start to finish with React Native for iOS and Android, including the backend, payments and app store submission. LoadMe Driver, Nsuna and Souqna are live, and Pizzeria Limone, Betsie and GymProJa are in progress.',
-        skills: ['React Native (iOS & Android)', 'TypeScript, Node.js, Firebase', 'Stripe & in-app payments', 'App Store & Play Store releases'],
+        bio: 'Abdullah is a full-stack engineer. He builds web and mobile apps end to end, from the backend and APIs to the iOS, Android and web front ends, and adds AI features, video processing with FFmpeg and real-time audio and video with WebRTC. LoadMe Driver, Nsuna and Souqna are live, and Pizzeria Limone, Betsie and GymProJa are in progress.',
+        skills: ['React, React Native and TypeScript', 'Node.js backends and APIs, Firebase', 'AI integrations: LLMs, chat and automation', 'Video and real-time: FFmpeg and WebRTC', 'Payments and App Store / Play Store releases'],
     },
 ];
 
 const DetailedAbout = () => {
-    useDocumentMeta('About', 'Nexmax is a two-person design and mobile development studio in Islamabad, Pakistan.');
+    useDocumentMeta('About', 'Nexmax is a two-person design and development studio in Islamabad, Pakistan.');
     return (
     <>
         <PageHero
@@ -38,7 +38,7 @@ const DetailedAbout = () => {
                     Nexmax is a two-person studio that helps founders, publishers and small teams turn
                     rough ideas into things people actually use. We work across two crafts under one
                     roof: <strong>design</strong> (lead-magnet ebooks, KDP book covers, brand collateral)
-                    and <strong>mobile development</strong> (production iOS and Android apps).
+                    and <strong>engineering</strong> (web and mobile apps, AI features, video and real-time).
                 </p>
                 <p>
                     One brand, two crafts, zero hand-offs. If a project needs both an app and pages,
